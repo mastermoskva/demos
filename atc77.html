@@ -3,21 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Атц77 — Интерактивный расчёт покраски и кузовного ремонта (Сосенки, м. Ольховая)</title>
+  <title>Атц77 — 3D-расчёт покраски и кузовного ремонта (д. Сосенки, м. Ольховая)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #13161b;
-      --bg-panel: #1b2028;
+      --bg-dark: #12151a;
+      --bg-panel: #1a1f27;
       --bg-light: #f2f4f7;
       --white: #ffffff;
-      --ink: #13161b;
-      --muted: #5d6573;
+      --ink: #12151a;
+      --muted: #5c6472;
       --muted-dark: #9ba3b2;
       --accent: #ea580c;
-      --accent-glow: rgba(234, 88, 12, 0.45);
       --accent-hover: #c2410c;
       --line: #dce1e8;
       --line-dark: #2c3340;
@@ -47,7 +46,7 @@
     .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 
     header {
-      background: rgba(19, 22, 27, 0.94);
+      background: rgba(18, 21, 26, 0.94);
       backdrop-filter: blur(10px);
       color: var(--white);
       border-bottom: 1px solid var(--line-dark);
@@ -55,76 +54,35 @@
       top: 0;
       z-index: 50;
     }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 62px;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--white);
-    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); }
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      background: var(--accent);
-      display: grid;
-      place-items: center;
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700;
-      font-size: 17px;
-      flex-shrink: 0;
+      width: 36px; height: 36px; background: var(--accent); display: grid; place-items: center;
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 17px; flex-shrink: 0;
     }
-    .brand-text strong {
-      display: block;
-      font-family: 'Oswald', sans-serif;
-      font-size: 19px;
-      letter-spacing: 0.04em;
-      line-height: 1.05;
-    }
+    .brand-text strong { display: block; font-family: 'Oswald', sans-serif; font-size: 19px; letter-spacing: 0.04em; line-height: 1.05; }
     .brand-text span { font-size: 11px; color: var(--muted-dark); display: block; }
     .nav-links { display: flex; gap: 22px; list-style: none; }
     .nav-links a { color: #d1d5db; text-decoration: none; font-size: 14px; font-weight: 500; }
-    .nav-links a:hover { color: #fff; }
     .nav-phone { display: flex; align-items: center; gap: 10px; }
-    .phone-link {
-      color: var(--white);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      white-space: nowrap;
-    }
+    .phone-link { color: var(--white); text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 20px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; font-family: inherit; font-size: 14px; font-weight: 600;
+      text-decoration: none; border: none; cursor: pointer;
       transition: background 0.15s ease, transform 0.1s ease;
     }
     .btn:active { transform: scale(0.99); }
     .btn-primary { background: var(--accent); color: var(--white); }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-ghost { background: transparent; color: var(--white); border: 1px solid #3f4756; }
-    .btn-ghost:hover { border-color: #fff; }
 
-    /* Hero + Interactive Car Booth */
+    /* Hero + 3D Booth */
     .hero {
       background: var(--bg-dark);
       color: var(--white);
-      padding: 28px 0 48px;
+      padding: 24px 0 48px;
       position: relative;
       overflow: hidden;
     }
@@ -133,278 +91,182 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 75% 30%, rgba(234, 88, 12, 0.13), transparent 52%),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px) 0 0 / 40px 40px,
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px) 0 0 / 40px 40px;
+        radial-gradient(circle at 70% 25%, rgba(234, 88, 12, 0.14), transparent 55%),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px) 0 0 / 40px 40px;
       pointer-events: none;
     }
     .hero-grid {
       position: relative;
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 32px;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
       align-items: start;
     }
     .rating-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--line-dark);
-      padding: 6px 12px;
-      font-size: 12px;
-      color: #e5e7eb;
-      margin-bottom: 14px;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--line-dark);
+      padding: 6px 12px; font-size: 12px; color: #e5e7eb; margin-bottom: 14px;
     }
     .rating-pill b { color: #facc15; }
     h1 {
       font-family: 'Oswald', sans-serif;
-      font-size: clamp(30px, 5vw, 50px);
-      line-height: 1.05;
-      font-weight: 700;
-      margin-bottom: 14px;
+      font-size: clamp(30px, 4.8vw, 48px);
+      line-height: 1.05; font-weight: 700; margin-bottom: 14px;
     }
-    .hero-lead {
-      font-size: 15px;
-      color: #cbd5e1;
-      max-width: 48ch;
-      margin-bottom: 22px;
-    }
+    .hero-lead { font-size: 15px; color: #cbd5e1; max-width: 46ch; margin-bottom: 20px; }
     .hero-facts {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      border-top: 1px solid var(--line-dark);
-      padding-top: 20px;
-      margin-top: 24px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      border-top: 1px solid var(--line-dark); padding-top: 18px; margin-top: 22px;
     }
-    .fact strong {
-      display: block;
-      font-family: 'Oswald', sans-serif;
-      font-size: 24px;
-      color: var(--white);
-      line-height: 1.1;
-    }
+    .fact strong { display: block; font-family: 'Oswald', sans-serif; font-size: 24px; color: #fff; line-height: 1.1; }
     .fact span { font-size: 12px; color: var(--muted-dark); display: block; margin-top: 2px; }
 
-    /* Interactive Car Configurator */
+    /* 3D Viewer Card */
     .booth-card {
       background: var(--bg-panel);
       border: 1px solid #303746;
       border-top: 3px solid var(--accent);
-      padding: 20px;
+      padding: 16px;
     }
     .booth-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;
     }
-    .booth-head h2 {
-      font-family: 'Oswald', sans-serif;
-      font-size: 22px;
-      letter-spacing: 0.02em;
-    }
+    .booth-head h2 { font-family: 'Oswald', sans-serif; font-size: 21px; letter-spacing: 0.02em; }
     .reset-btn {
-      background: transparent;
-      border: 1px solid #3b4252;
-      color: #9ba3b2;
-      font-family: inherit;
-      font-size: 12px;
-      padding: 5px 10px;
-      cursor: pointer;
+      background: transparent; border: 1px solid #3b4252; color: #9ba3b2;
+      font-family: inherit; font-size: 12px; padding: 5px 10px; cursor: pointer;
     }
     .reset-btn:hover { color: #fff; border-color: #6b7280; }
 
-    .booth-stage {
-      background: radial-gradient(ellipse at center, #252c38 0%, #14181f 75%);
-      border: 1px solid #2b3240;
-      padding: 16px 12px 14px;
+    .stage-3d {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .tap-hint {
-      font-size: 12px;
-      color: #fb923c;
-      background: rgba(234, 88, 12, 0.12);
-      border: 1px solid rgba(234, 88, 12, 0.35);
-      padding: 5px 11px;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-    .live-badge {
-      min-height: 28px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #fff;
-      text-align: center;
-      margin-bottom: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px 8px;
-    }
-    .live-badge span.price-pill {
-      background: var(--accent);
-      color: #fff;
-      padding: 2px 8px;
-      font-size: 12px;
-      font-family: 'Oswald', sans-serif;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* SVG Car Styling */
-    .car-svg {
       width: 100%;
-      max-width: 290px;
-      height: auto;
-      display: block;
-      user-select: none;
+      height: 330px;
+      background: radial-gradient(ellipse at 50% 62%, #2b3342 0%, #141820 75%);
+      border: 1px solid #2c3342;
+      overflow: hidden;
+      margin-bottom: 10px;
+      touch-action: none;
+      cursor: grab;
     }
-    .car-part {
-      fill: #374151;
-      stroke: #64748b;
-      stroke-width: 1.8;
-      cursor: pointer;
-      transition: fill 0.18s ease, stroke 0.18s ease, filter 0.18s ease;
-    }
-    .car-part:hover {
-      fill: #4b5563;
-      stroke: #fb923c;
-    }
-    .car-part.selected {
-      fill: #ea580c;
-      stroke: #fed7aa;
-      stroke-width: 2.2;
-      filter: drop-shadow(0 0 8px rgba(234, 88, 12, 0.65));
-    }
-    .car-label {
-      fill: #cbd5e1;
-      font-family: 'Golos Text', sans-serif;
-      font-size: 9.5px;
-      font-weight: 600;
-      pointer-events: none;
-      text-anchor: middle;
-    }
-    .car-part.selected + .car-label,
-    .car-label.active-lbl {
-      fill: #ffffff;
-    }
-    .car-glass {
-      fill: #0f172a;
-      stroke: #334155;
-      stroke-width: 1.5;
-      pointer-events: none;
-    }
-    .car-wheel {
-      fill: #0b0d11;
-      stroke: #334155;
-      stroke-width: 1.5;
-      pointer-events: none;
-    }
+    .stage-3d:active { cursor: grabbing; }
+    #carCanvas { width: 100%; height: 100%; display: block; }
 
-    /* Selected tags */
-    .selected-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-      min-height: 28px;
-    }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(234, 88, 12, 0.16);
-      border: 1px solid rgba(234, 88, 12, 0.5);
-      color: #fed7aa;
-      font-size: 12px;
-      padding: 4px 9px;
-      cursor: pointer;
-    }
-    .chip b { color: #fff; font-weight: 700; }
-    .chip-empty { font-size: 12px; color: var(--muted-dark); padding: 4px 0; }
-
-    .damage-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .dmg-btn {
-      background: #12151b;
-      border: 1px solid #303746;
-      color: #cbd5e1;
-      padding: 9px 6px;
-      font-size: 12px;
-      font-family: inherit;
-      cursor: pointer;
-      text-align: center;
-    }
-    .dmg-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .estimate-bar {
-      background: #101318;
-      border: 1px solid #2a313e;
-      padding: 14px 16px;
+    .hud-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 8px;
+      pointer-events: none;
     }
-    .estimate-bar small { display: block; font-size: 11px; color: var(--muted-dark); }
-    .estimate-bar .sum {
-      font-family: 'Oswald', sans-serif;
-      font-size: 28px;
+    .hud-tip {
+      background: rgba(15, 18, 24, 0.8);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      padding: 5px 10px;
+    }
+    .hud-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .hud-pill {
+      background: rgba(15, 18, 24, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(234, 88, 12, 0.55);
       color: #fff;
-      line-height: 1.05;
-    }
-    .estimate-bar .days {
-      text-align: right;
-      font-size: 13px;
-      color: #86efac;
+      font-size: 12.5px;
       font-weight: 600;
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hud-pill b {
+      color: #fb923c;
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      white-space: nowrap;
     }
 
-    .car-input {
-      width: 100%;
-      padding: 11px 12px;
-      background: #101318;
-      border: 1px solid #323948;
-      color: #fff;
+    /* Camera View Switcher */
+    .views-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .view-btn {
+      background: #12151b;
+      border: 1px solid #303746;
+      color: #cbd5e1;
+      padding: 8px 4px;
       font-family: inherit;
-      font-size: 14px;
-      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .view-btn.active {
+      background: #2b3444;
+      border-color: #fb923c;
+      color: #fff;
+    }
+
+    /* Selected chips */
+    .selected-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; min-height: 28px;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(234, 88, 12, 0.16); border: 1px solid rgba(234, 88, 12, 0.5);
+      color: #fed7aa; font-size: 12px; padding: 4px 9px; cursor: pointer;
+    }
+    .chip b { color: #fff; white-space: nowrap; }
+    .chip-empty { font-size: 12px; color: var(--muted-dark); padding: 4px 0; }
+
+    .damage-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .dmg-btn {
+      background: #12151b; border: 1px solid #303746; color: #cbd5e1;
+      padding: 9px 6px; font-size: 12px; font-family: inherit; cursor: pointer; text-align: center;
+    }
+    .dmg-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+
+    .estimate-bar {
+      background: #101318; border: 1px solid #2a313e; padding: 13px 15px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px;
+    }
+    .estimate-bar small { display: block; font-size: 11px; color: var(--muted-dark); }
+    .estimate-bar .sum { font-family: 'Oswald', sans-serif; font-size: 27px; color: #fff; line-height: 1.05; }
+    .estimate-bar .days { text-align: right; font-size: 13px; color: #86efac; font-weight: 600; white-space: nowrap; }
+
+    .car-input {
+      width: 100%; padding: 11px 12px; background: #101318; border: 1px solid #323948;
+      color: #fff; font-family: inherit; font-size: 14px; margin-bottom: 10px;
     }
     .car-input:focus { outline: none; border-color: var(--accent); }
 
     /* Sections */
-    section { padding: 52px 0; }
-    .sec-head { margin-bottom: 24px; }
+    section { padding: 48px 0; }
+    .sec-head { margin-bottom: 22px; }
     .sec-head h2 { font-family: 'Oswald', sans-serif; font-size: clamp(26px, 4vw, 36px); margin-bottom: 6px; }
     .sec-head p { color: var(--muted); font-size: 15px; max-width: 52ch; }
 
     .price-table { background: var(--white); border: 1px solid var(--line); }
     .price-row {
-      display: grid;
-      grid-template-columns: 1.6fr 0.8fr 0.8fr;
-      gap: 12px;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--line);
-      align-items: center;
+      display: grid; grid-template-columns: 1.6fr 0.8fr 0.8fr; gap: 12px;
+      padding: 15px 18px; border-bottom: 1px solid var(--line); align-items: center;
     }
     .price-row:last-child { border-bottom: none; }
     .price-row strong { display: block; font-size: 15px; }
@@ -413,17 +275,17 @@
     .price-val { font-family: 'Oswald', sans-serif; font-size: 20px; text-align: right; }
 
     .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .step-card { background: var(--white); border: 1px solid var(--line); padding: 20px; }
-    .step-num { font-family: 'Oswald', sans-serif; font-size: 26px; color: var(--accent); line-height: 1; margin-bottom: 10px; }
-    .step-card h3 { font-size: 16px; margin-bottom: 6px; }
+    .step-card { background: var(--white); border: 1px solid var(--line); padding: 18px; }
+    .step-num { font-family: 'Oswald', sans-serif; font-size: 26px; color: var(--accent); line-height: 1; margin-bottom: 8px; }
+    .step-card h3 { font-size: 16px; margin-bottom: 5px; }
     .step-card p { font-size: 13.5px; color: var(--muted); }
 
-    .contact-band { background: var(--bg-dark); color: var(--white); padding: 48px 0; }
-    .contact-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
-    .contact-list { list-style: none; margin: 18px 0 24px; display: grid; gap: 10px; font-size: 15px; color: #d1d5db; }
+    .contact-band { background: var(--bg-dark); color: var(--white); padding: 44px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; }
+    .contact-list { list-style: none; margin: 16px 0 20px; display: grid; gap: 9px; font-size: 15px; color: #d1d5db; }
     .contact-list strong { color: #fff; display: inline-block; min-width: 86px; }
 
-    footer { background: #0b0d11; color: var(--muted-dark); font-size: 12px; padding: 18px 0; border-top: 1px solid var(--line-dark); }
+    footer { background: #0b0d11; color: var(--muted-dark); font-size: 12px; padding: 16px 0; border-top: 1px solid var(--line-dark); }
     .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
     @media (max-width: 900px) {
@@ -434,19 +296,22 @@
     }
     @media (max-width: 560px) {
       .nav-phone .btn { display: none; }
-      .hero { padding: 18px 0 36px; }
-      .booth-card { padding: 14px; }
+      .hero { padding: 14px 0 34px; }
+      .booth-card { padding: 12px; }
+      .stage-3d { height: 275px; }
+      .views-row { gap: 4px; }
+      .view-btn { font-size: 11px; padding: 7px 2px; }
       .hero-facts { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .fact strong { font-size: 20px; }
       .steps-grid { grid-template-columns: 1fr; }
-      .price-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 16px; }
+      .price-row { grid-template-columns: 1fr; gap: 4px; padding: 14px; }
       .price-val { text-align: left; color: var(--accent); }
     }
   </style>
 </head>
 <body>
   <div class="demo-bar">
-    Интерактивный прототип сайта для <strong>Атц77</strong> · Нажимайте прямо на элементы автомобиля
+    Интерактивный 3D-прототип для <strong>Атц77</strong> · Крутите машину и нажимайте на детали
   </div>
 
   <header>
@@ -459,7 +324,7 @@
         </span>
       </a>
       <ul class="nav-links">
-        <li><a href="#car-calc">Схема расчёта</a></li>
+        <li><a href="#car-calc">3D-расчёт</a></li>
         <li><a href="#prices">Прайс</a></li>
         <li><a href="#process">Этапы</a></li>
         <li><a href="#contacts">Контакты</a></li>
@@ -478,7 +343,7 @@
           <div class="rating-pill"><b>★ 4,8</b> <span>386 оценок на Яндекс Картах · д. Сосенки, 77</span></div>
           <h1>Кузовной ремонт и покраска с попаданием в цвет</h1>
           <p class="hero-lead">
-            Восстанавливаем геометрию кузова, убираем вмятины и красим в профессиональной камере в 5 минутах от м. Ольховая. Нажмите на повреждённые детали машины — и сразу узнаете ориентировочную цену.
+            Покрутите 3D-модель автомобиля или переключите ракурс (слева, справа, спереди, сзади) и нажмите на повреждённые элементы — сразу покажем стоимость покраски и подготовим заявку в Telegram.
           </p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a href="https://t.me/atc_77" target="_blank" rel="noopener" class="btn btn-primary">Отправить фото в Telegram</a>
@@ -491,112 +356,31 @@
           </div>
         </div>
 
-        <!-- INTERACTIVE CAR VISUAL HOOK -->
+        <!-- INTERACTIVE 3D CAR STUDIO -->
         <div class="booth-card">
           <div class="booth-head">
-            <h2>Нажмите на элементы кузова</h2>
+            <h2>3D-выбор элементов кузова</h2>
             <button type="button" class="reset-btn" id="resetCar">Сбросить</button>
           </div>
 
-          <div class="booth-stage">
-            <div class="tap-hint">Тапните на любую деталь машины — покажем цену покраски</div>
-            <div class="live-badge" id="liveBadge">
-              <span>Выбрано: Передний бампер</span>
-              <span class="price-pill">от 11 000 ₽</span>
+          <div class="stage-3d" id="stage3d">
+            <canvas id="carCanvas"></canvas>
+            <div class="hud-top">
+              <span class="hud-tip">↻ Крутите пальцем · Тап по детали = расчёт</span>
             </div>
+            <div class="hud-badge">
+              <div class="hud-pill" id="hudPill">
+                <span>Нажмите на любую деталь машины</span>
+              </div>
+            </div>
+          </div>
 
-            <svg class="car-svg" viewBox="0 0 320 470" role="img" aria-label="Интерактивная схема автомобиля">
-              <!-- Subtle floor shadow -->
-              <ellipse cx="160" cy="238" rx="118" ry="218" fill="rgba(0,0,0,0.45)" />
-
-              <!-- Wheels (decorative) -->
-              <rect class="car-wheel" x="42" y="88" width="18" height="62" rx="6" />
-              <rect class="car-wheel" x="260" y="88" width="18" height="62" rx="6" />
-              <rect class="car-wheel" x="42" y="318" width="18" height="62" rx="6" />
-              <rect class="car-wheel" x="260" y="318" width="18" height="62" rx="6" />
-
-              <!-- Front Bumper -->
-              <path class="car-part selected" data-id="bumper-f" data-name="Передний бампер" data-price="11000"
-                d="M72 48 C92 18, 228 18, 248 48 L254 74 C215 62, 105 62, 66 74 Z" />
-              <text class="car-label" x="160" y="48">Пер. бампер</text>
-
-              <!-- Headlights -->
-              <path d="M74 56 L102 64 L96 74 L70 68 Z" fill="#f8fafc" opacity="0.7" pointer-events="none"/>
-              <path d="M246 56 L218 64 L224 74 L250 68 Z" fill="#f8fafc" opacity="0.7" pointer-events="none"/>
-
-              <!-- Front Left Fender -->
-              <path class="car-part" data-id="fender-fl" data-name="Левое переднее крыло" data-price="12500"
-                d="M66 77 L98 73 L95 168 L62 168 C58 135, 58 102, 66 77 Z" />
-              <text class="car-label" x="78" y="128">Крыло</text>
-
-              <!-- Front Right Fender -->
-              <path class="car-part" data-id="fender-fr" data-name="Правое переднее крыло" data-price="12500"
-                d="M254 77 L222 73 L225 168 L258 168 C262 135, 262 102, 254 77 Z" />
-              <text class="car-label" x="242" y="128">Крыло</text>
-
-              <!-- Hood -->
-              <path class="car-part" data-id="hood" data-name="Капот" data-price="16000"
-                d="M102 72 C135 66, 185 66, 218 72 L221 158 C185 151, 135 151, 99 158 Z" />
-              <text class="car-label" x="160" y="118">Капот</text>
-
-              <!-- Windshield -->
-              <path class="car-glass" d="M100 164 C135 157, 185 157, 220 164 L212 206 C182 201, 138 201, 108 206 Z" />
-              <!-- Side Mirrors -->
-              <path d="M58 174 L42 180 L44 192 L62 188 Z" fill="#475569" stroke="#64748b" pointer-events="none"/>
-              <path d="M262 174 L278 180 L276 192 L258 188 Z" fill="#475569" stroke="#64748b" pointer-events="none"/>
-
-              <!-- Left Front Door -->
-              <path class="car-part" data-id="door-fl" data-name="Левая передняя дверь" data-price="13500"
-                d="M62 173 L96 173 L100 258 L60 258 Z" />
-              <text class="car-label" x="79" y="220">Дверь</text>
-
-              <!-- Right Front Door -->
-              <path class="car-part" data-id="door-fr" data-name="Правая передняя дверь" data-price="13500"
-                d="M258 173 L224 173 L220 258 L260 258 Z" />
-              <text class="car-label" x="241" y="220">Дверь</text>
-
-              <!-- Roof -->
-              <rect class="car-part" data-id="roof" data-name="Крыша" data-price="17000"
-                x="106" y="211" width="108" height="106" rx="10" />
-              <text class="car-label" x="160" y="268">Крыша</text>
-
-              <!-- Left Rear Door -->
-              <path class="car-part" data-id="door-rl" data-name="Левая задняя дверь" data-price="13500"
-                d="M60 263 L100 263 L100 338 L62 338 Z" />
-              <text class="car-label" x="80" y="305">Дверь</text>
-
-              <!-- Right Rear Door -->
-              <path class="car-part" data-id="door-rr" data-name="Правая задняя дверь" data-price="13500"
-                d="M260 263 L220 263 L220 338 L258 338 Z" />
-              <text class="car-label" x="240" y="305">Дверь</text>
-
-              <!-- Rear Glass -->
-              <path class="car-glass" d="M108 322 C138 326, 182 326, 212 322 L220 364 C185 370, 135 370, 100 364 Z" />
-
-              <!-- Left Rear Fender -->
-              <path class="car-part" data-id="fender-rl" data-name="Левое заднее крыло" data-price="14000"
-                d="M62 342 L98 342 L96 410 L68 408 C60 388, 59 364, 62 342 Z" />
-              <text class="car-label" x="79" y="382">Арка</text>
-
-              <!-- Right Rear Fender -->
-              <path class="car-part" data-id="fender-rr" data-name="Правое заднее крыло" data-price="14000"
-                d="M258 342 L222 342 L224 410 L252 408 C260 388, 261 364, 258 342 Z" />
-              <text class="car-label" x="241" y="382">Арка</text>
-
-              <!-- Trunk -->
-              <path class="car-part" data-id="trunk" data-name="Крышка багажника" data-price="13000"
-                d="M102 370 C136 375, 184 375, 218 370 L218 412 C184 416, 136 416, 102 412 Z" />
-              <text class="car-label" x="160" y="397">Багажник</text>
-
-              <!-- Rear Bumper -->
-              <path class="car-part" data-id="bumper-r" data-name="Задний бампер" data-price="11000"
-                d="M68 416 C110 422, 210 422, 252 416 L246 442 C216 458, 104 458, 74 442 Z" />
-              <text class="car-label" x="160" y="439">Зад. бампер</text>
-
-              <!-- Taillights -->
-              <rect x="74" y="416" width="24" height="7" rx="2" fill="#ef4444" opacity="0.85" pointer-events="none"/>
-              <rect x="222" y="416" width="24" height="7" rx="2" fill="#ef4444" opacity="0.85" pointer-events="none"/>
-            </svg>
+          <div class="views-row" id="viewsRow">
+            <button type="button" class="view-btn active" data-view="iso">3/4 сбоку</button>
+            <button type="button" class="view-btn" data-view="left">Слева</button>
+            <button type="button" class="view-btn" data-view="front">Спереди</button>
+            <button type="button" class="view-btn" data-view="right">Справа</button>
+            <button type="button" class="view-btn" data-view="rear">Сзади</button>
           </div>
 
           <div class="selected-chips" id="selectedChips"></div>
@@ -610,7 +394,7 @@
           <div class="estimate-bar">
             <div>
               <small>Ориентир с подбором краски</small>
-              <div class="sum" id="estSum">от 11 000 ₽</div>
+              <div class="sum" id="estSum">от 12 500 ₽</div>
             </div>
             <div class="days" id="estDays">1–2 дня</div>
           </div>
@@ -690,86 +474,396 @@
     </div>
   </footer>
 
-  <script>
-    const parts = document.querySelectorAll('.car-part');
-    const dmgBtns = document.querySelectorAll('.dmg-btn');
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const stage = document.getElementById('stage3d');
+    const canvas = document.getElementById('carCanvas');
+    const hudPill = document.getElementById('hudPill');
     const chipsBox = document.getElementById('selectedChips');
-    const liveBadge = document.getElementById('liveBadge');
     const estSum = document.getElementById('estSum');
     const estDays = document.getElementById('estDays');
 
     let mult = 1;
     let dmgLabel = 'Царапина / покраска';
+    const selectedIds = new Set(['fender-fl']);
 
-    function renderState(lastEl) {
-      const selected = [...parts].filter(p => p.classList.contains('selected'));
+    // --- Three.js Scene ---
+    const scene = new THREE.Scene();
 
-      if (lastEl) {
-        const pPrice = Math.round((Number(lastEl.dataset.price) * mult) / 500) * 500;
-        const status = lastEl.classList.contains('selected') ? 'Добавлено:' : 'Убрано:';
-        liveBadge.innerHTML = `<span>${status} ${lastEl.dataset.name}</span><span class="price-pill">от ${pPrice.toLocaleString('ru-RU')} ₽</span>`;
-      } else if (selected.length === 0) {
-        liveBadge.innerHTML = `<span style="color:#9ba3b2">Нажмите на любую деталь машины</span>`;
+    const camera = new THREE.PerspectiveCamera(34, stage.clientWidth / stage.clientHeight, 0.1, 100);
+    camera.position.set(-4.3, 1.85, 3.6);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.enablePan = false;
+    controls.minDistance = 3.2;
+    controls.maxDistance = 7.5;
+    controls.maxPolarAngle = Math.PI * 0.475;
+    controls.minPolarAngle = 0.25;
+    controls.target.set(0, 0.62, 0);
+
+    // Studio Lighting (Paint Booth feel)
+    const hemi = new THREE.HemisphereLight(0xeef5ff, 0x1e2430, 1.35);
+    scene.add(hemi);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    keyLight.position.set(5, 8, 5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 22;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0x93c5fd, 1.1);
+    fillLight.position.set(-6, 4, -4);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xfb923c, 0.9);
+    rimLight.position.set(0, 3, -7);
+    scene.add(rimLight);
+
+    // Paint Booth Floor & Turntable Ring
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(6, 48),
+      new THREE.MeshStandardMaterial({ color: 0x171c24, roughness: 0.45, metalness: 0.2 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(2.65, 2.74, 64),
+      new THREE.MeshBasicMaterial({ color: 0xea580c, transparent: true, opacity: 0.45, side: THREE.DoubleSide })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.005;
+    scene.add(ring);
+
+    // Materials
+    function makeBodyMat(isSelected = false) {
+      return new THREE.MeshPhysicalMaterial({
+        color: isSelected ? 0xea580c : 0xcbd5e1,
+        metalness: isSelected ? 0.35 : 0.62,
+        roughness: isSelected ? 0.22 : 0.24,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.12,
+        emissive: isSelected ? 0x5c1902 : 0x000000,
+        emissiveIntensity: isSelected ? 0.38 : 0
+      });
+    }
+
+    const darkTrimMat = new THREE.MeshStandardMaterial({ color: 0x11141a, roughness: 0.6, metalness: 0.2 });
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0b1220, metalness: 0.2, roughness: 0.08, clearcoat: 1, opacity: 0.92, transparent: true
+    });
+    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.95, roughness: 0.15 });
+    const headlightMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xdbeafe, emissiveIntensity: 2.2 });
+    const taillightMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 2.4 });
+
+    // --- Car Assembly (Modern Fastback Sedan, X = length front(+2.2) to rear(-2.2), Z = width) ---
+    const carGroup = new THREE.Group();
+    scene.add(carGroup);
+
+    const clickableMeshes = [];
+    const partRegistry = new Map();
+
+    function addPart(id, name, price, geo, pos, rot = [0,0,0]) {
+      const mat = makeBodyMat(selectedIds.has(id));
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(...pos);
+      mesh.rotation.set(...rot);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      mesh.userData = { id, name, price };
+      carGroup.add(mesh);
+      clickableMeshes.push(mesh);
+      partRegistry.set(id, { id, name, price, mesh });
+      return mesh;
+    }
+
+    // Core dark chassis underbody
+    const chassis = new THREE.Mesh(new THREE.BoxGeometry(4.05, 0.26, 1.56), darkTrimMat);
+    chassis.position.set(0, 0.38, 0);
+    chassis.castShadow = true;
+    carGroup.add(chassis);
+
+    // Cabin interior core
+    const cabinCore = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.56, 1.42), darkTrimMat);
+    cabinCore.position.set(-0.12, 1.02, 0);
+    carGroup.add(cabinCore);
+
+    // 1. Front Bumper (+X)
+    addPart('bumper-f', 'Передний бампер', 11000, new THREE.BoxGeometry(0.46, 0.44, 1.78), [2.04, 0.50, 0]);
+    // Grille & Headlights
+    const grille = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.20, 0.92), darkTrimMat);
+    grille.position.set(2.26, 0.47, 0);
+    carGroup.add(grille);
+    [-0.64, 0.64].forEach(z => {
+      const hl = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.11, 0.36), headlightMat);
+      hl.position.set(2.24, 0.66, z);
+      carGroup.add(hl);
+    });
+
+    // 2. Hood (sloped slightly)
+    addPart('hood', 'Капот', 16000, new THREE.BoxGeometry(1.26, 0.11, 1.44), [1.38, 0.85, 0], [0, 0, -0.09]);
+
+    // 3. Front Fenders (Left = +Z, Right = -Z)
+    addPart('fender-fl', 'Левое переднее крыло', 12500, new THREE.BoxGeometry(1.06, 0.48, 0.18), [1.32, 0.64, 0.82]);
+    addPart('fender-fr', 'Правое переднее крыло', 12500, new THREE.BoxGeometry(1.06, 0.48, 0.18), [1.32, 0.64, -0.82]);
+
+    // 4. Front Doors (Left / Right)
+    addPart('door-fl', 'Левая передняя дверь', 13500, new THREE.BoxGeometry(0.96, 0.54, 0.14), [0.28, 0.64, 0.84]);
+    addPart('door-fr', 'Правая передняя дверь', 13500, new THREE.BoxGeometry(0.96, 0.54, 0.14), [0.28, 0.64, -0.84]);
+
+    // 5. Rear Doors (Left / Right)
+    addPart('door-rl', 'Левая задняя дверь', 13500, new THREE.BoxGeometry(0.90, 0.54, 0.14), [-0.68, 0.64, 0.84]);
+    addPart('door-rr', 'Правая задняя дверь', 13500, new THREE.BoxGeometry(0.90, 0.54, 0.14), [-0.68, 0.64, -0.84]);
+
+    // Door handles & mirrors
+    [-0.92, 0.92].forEach(z => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.11, 0.16), darkTrimMat);
+      m.position.set(0.68, 0.98, z);
+      carGroup.add(m);
+      [0.12, -0.80].forEach(x => {
+        const h = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.035, 0.04), chromeMat);
+        h.position.set(x, 0.78, z > 0 ? 0.92 : -0.92);
+        carGroup.add(h);
+      });
+    });
+
+    // 6. Rear Fenders / Quarters
+    addPart('fender-rl', 'Левое заднее крыло', 14000, new THREE.BoxGeometry(0.94, 0.52, 0.18), [-1.58, 0.66, 0.82]);
+    addPart('fender-rr', 'Правое заднее крыло', 14000, new THREE.BoxGeometry(0.94, 0.52, 0.18), [-1.58, 0.66, -0.82]);
+
+    // 7. Roof
+    addPart('roof', 'Крыша', 17000, new THREE.BoxGeometry(1.56, 0.09, 1.38), [-0.14, 1.35, 0]);
+
+    // 8. Trunk lid
+    addPart('trunk', 'Крышка багажника', 13000, new THREE.BoxGeometry(0.74, 0.12, 1.44), [-1.72, 0.92, 0], [0, 0, 0.14]);
+
+    // 9. Rear Bumper (-X)
+    addPart('bumper-r', 'Задний бампер', 11000, new THREE.BoxGeometry(0.42, 0.44, 1.78), [-2.12, 0.51, 0]);
+    // Taillight bar
+    const tailBar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.09, 1.56), taillightMat);
+    tailBar.position.set(-2.35, 0.76, 0);
+    carGroup.add(tailBar);
+
+    // Glass (Windshield, Rear Glass, Side Windows)
+    const windshield = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.05, 1.36), glassMat);
+    windshield.position.set(0.84, 1.13, 0);
+    windshield.rotation.z = -0.62;
+    carGroup.add(windshield);
+
+    const rearGlass = new THREE.Mesh(new THREE.BoxGeometry(0.80, 0.05, 1.36), glassMat);
+    rearGlass.position.set(-1.14, 1.15, 0);
+    rearGlass.rotation.z = 0.56;
+    carGroup.add(rearGlass);
+
+    [-0.75, 0.75].forEach(z => {
+      const sw = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.36, 0.04), glassMat);
+      sw.position.set(-0.14, 1.11, z);
+      sw.rotation.x = z > 0 ? -0.22 : 0.22;
+      carGroup.add(sw);
+    });
+
+    // Wheels (4 detailed tires + alloy rims)
+    const wheelPositions = [
+      [1.32, 0.36, 0.84],
+      [1.32, 0.36, -0.84],
+      [-1.40, 0.36, 0.84],
+      [-1.40, 0.36, -0.84]
+    ];
+    const tireMat = new THREE.MeshStandardMaterial({ color: 0x0e1014, roughness: 0.85 });
+    wheelPositions.forEach(([x, y, z]) => {
+      const wGroup = new THREE.Group();
+      wGroup.position.set(x, y, z);
+
+      const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.24, 28), tireMat);
+      tire.rotation.x = Math.PI / 2;
+      tire.castShadow = true;
+      wGroup.add(tire);
+
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.255, 16), chromeMat);
+      rim.rotation.x = Math.PI / 2;
+      wGroup.add(rim);
+
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.27, 12), darkTrimMat);
+      hub.rotation.x = Math.PI / 2;
+      wGroup.add(hub);
+
+      carGroup.add(wGroup);
+    });
+
+    // --- Camera Presets (Smooth Fly-To) ---
+    const cameraViews = {
+      iso:   new THREE.Vector3(3.4, 1.75, 3.8),
+      left:  new THREE.Vector3(0.0, 1.25, 5.1),
+      front: new THREE.Vector3(5.2, 1.25, 0.01),
+      right: new THREE.Vector3(0.0, 1.25, -5.1),
+      rear:  new THREE.Vector3(-5.2, 1.25, 0.01)
+    };
+    let targetCamPos = null;
+
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        targetCamPos = cameraViews[btn.dataset.view].clone();
+      });
+    });
+
+    // Start in 3/4 side view
+    camera.position.copy(cameraViews.iso);
+
+    // --- Raycasting (distinguish tap from orbit drag) ---
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downPos = { x: 0, y: 0 };
+
+    canvas.addEventListener('pointerdown', (e) => {
+      downPos = { x: e.clientX, y: e.clientY };
+      targetCamPos = null; // user took manual control
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+      if (dist > 8) return; // was a drag/orbit, not a tap
+
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(clickableMeshes, false);
+      if (hits.length > 0) {
+        const hitMesh = hits[0].object;
+        const { id } = hitMesh.userData;
+        if (selectedIds.has(id)) selectedIds.delete(id);
+        else selectedIds.add(id);
+        syncMaterials();
+        renderSummary(id);
+      }
+    });
+
+    function syncMaterials() {
+      partRegistry.forEach(({ id, mesh }) => {
+        const active = selectedIds.has(id);
+        mesh.material.color.setHex(active ? 0xea580c : 0xcbd5e1);
+        mesh.material.metalness = active ? 0.35 : 0.62;
+        mesh.material.emissive.setHex(active ? 0x5c1902 : 0x000000);
+        mesh.material.emissiveIntensity = active ? 0.42 : 0;
+      });
+    }
+
+    function renderSummary(lastId) {
+      if (lastId && partRegistry.has(lastId)) {
+        const item = partRegistry.get(lastId);
+        const val = Math.round((item.price * mult) / 500) * 500;
+        const action = selectedIds.has(lastId) ? 'Выбрано:' : 'Снято:';
+        hudPill.innerHTML = `<span>${action} ${item.name}</span><b>от ${val.toLocaleString('ru-RU')} ₽</b>`;
+      } else if (selectedIds.size === 0) {
+        hudPill.innerHTML = `<span>Нажмите на любую деталь машины</span>`;
+      } else {
+        const first = partRegistry.get([...selectedIds][0]);
+        const val = Math.round((first.price * mult) / 500) * 500;
+        hudPill.innerHTML = `<span>Выбрано: ${first.name}</span><b>от ${val.toLocaleString('ru-RU')} ₽</b>`;
       }
 
-      if (selected.length === 0) {
-        chipsBox.innerHTML = '<span class="chip-empty">Детали не выбраны — коснитесь кузова выше</span>';
+      if (selectedIds.size === 0) {
+        chipsBox.innerHTML = '<span class="chip-empty">Нажмите на деталь на 3D-машине выше</span>';
         estSum.textContent = '0 ₽';
         estDays.textContent = 'Выберите деталь';
         return;
       }
 
-      chipsBox.innerHTML = selected.map(el => {
-        const val = Math.round((Number(el.dataset.price) * mult) / 500) * 500;
-        return `<span class="chip" data-remove="${el.dataset.id}">${el.dataset.name} <b>${val.toLocaleString('ru-RU')} ₽</b> ×</span>`;
+      let baseTotal = 0;
+      chipsBox.innerHTML = [...selectedIds].map(id => {
+        const p = partRegistry.get(id);
+        baseTotal += p.price;
+        const val = Math.round((p.price * mult) / 500) * 500;
+        return `<span class="chip" data-remove="${id}">${p.name} <b>${val.toLocaleString('ru-RU')} ₽</b> ×</span>`;
       }).join('');
 
       chipsBox.querySelectorAll('.chip').forEach(ch => {
         ch.addEventListener('click', () => {
-          const target = document.querySelector(`.car-part[data-id="${ch.dataset.remove}"]`);
-          if (target) {
-            target.classList.remove('selected');
-            renderState(target);
-          }
+          const rid = ch.dataset.remove;
+          selectedIds.delete(rid);
+          syncMaterials();
+          renderSummary(rid);
         });
       });
 
-      const base = selected.reduce((sum, el) => sum + Number(el.dataset.price), 0);
-      const total = Math.round((base * mult) / 500) * 500;
+      const total = Math.round((baseTotal * mult) / 500) * 500;
       estSum.textContent = 'от ' + total.toLocaleString('ru-RU') + ' ₽';
-      estDays.textContent = selected.length === 1 && mult === 1 ? '1–2 дня' : (selected.length <= 2 ? '2–3 дня' : '3–5 дней');
+      estDays.textContent = selectedIds.size === 1 && mult === 1 ? '1–2 дня' : (selectedIds.size <= 2 ? '2–3 дня' : '3–5 дней');
     }
 
-    parts.forEach(p => {
-      p.addEventListener('click', () => {
-        p.classList.toggle('selected');
-        renderState(p);
-      });
-    });
-
-    dmgBtns.forEach(btn => {
+    document.querySelectorAll('.dmg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        dmgBtns.forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.dmg-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         mult = Number(btn.dataset.mult);
         dmgLabel = btn.dataset.label;
-        renderState();
+        renderSummary();
       });
     });
 
     document.getElementById('resetCar').addEventListener('click', () => {
-      parts.forEach(p => p.classList.remove('selected'));
-      renderState();
+      selectedIds.clear();
+      syncMaterials();
+      renderSummary();
     });
 
     document.getElementById('sendTgBtn').addEventListener('click', () => {
-      const selected = [...parts].filter(p => p.classList.contains('selected')).map(p => p.dataset.name);
+      const names = [...selectedIds].map(id => partRegistry.get(id).name);
       const car = document.getElementById('carModel').value.trim() || 'уточню в чате';
-      const msg = `Здравствуйте! Рассчитал ремонт на схеме Атц77:\nАвто: ${car}\nДетали: ${selected.join(', ') || 'покажу на фото'}\nПовреждение: ${dmgLabel}\nОриентир: ${estSum.textContent}\nСейчас пришлю фото.`;
+      const msg = `Здравствуйте! Рассчитал ремонт на 3D-схеме Атц77:\nАвто: ${car}\nДетали: ${names.join(', ') || 'покажу на фото'}\nПовреждение: ${dmgLabel}\nОриентир: ${estSum.textContent}\nСейчас пришлю фото.`;
       window.open('https://t.me/atc_77?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     });
 
-    renderState();
+    // Resize handling
+    function onResize() {
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+    window.addEventListener('resize', onResize);
+
+    // Animation loop
+    function animate() {
+      requestAnimationFrame(animate);
+      if (targetCamPos) {
+        camera.position.lerp(targetCamPos, 0.1);
+        if (camera.position.distanceTo(targetCamPos) < 0.04) targetCamPos = null;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    renderSummary('fender-fl');
+    animate();
   </script>
 </body>
 </html>

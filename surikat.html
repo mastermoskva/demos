@@ -12,10 +12,10 @@
       --bg: #f6f9f7;
       --surface: #ffffff;
       --sand: #f0ebe1;
+      --stage-bg: #e3ebe4;
       --green: #1d5c49;
       --green-dark: #134032;
       --green-soft: #e3f1ec;
-      --warm: #d97706;
       --ink: #1a2420;
       --muted: #56645e;
       --line: #dde5e0;
@@ -51,13 +51,7 @@
       top: 0;
       z-index: 50;
     }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-      gap: 12px;
-    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
     .brand-icon {
       width: 38px; height: 38px; border-radius: 12px;
@@ -84,10 +78,10 @@
     .btn-soft:hover { background: #d0e7df; }
 
     /* Hero + Interactive Pet Checkup Card */
-    .hero { padding: 28px 0 48px; }
+    .hero { padding: 24px 0 48px; }
     .hero-grid {
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
+      grid-template-columns: 0.92fr 1.08fr;
       gap: 28px;
       align-items: start;
     }
@@ -107,20 +101,20 @@
       padding-top: 18px; border-top: 1px solid var(--line);
     }
 
-    /* VISUAL HOOK: PET HEALTH CARD */
+    /* VISUAL HOOK: PET HEALTH CARD WITH 3D CARTOON CHARACTERS */
     .vet-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 14px 36px rgba(29, 92, 73, 0.08);
+      padding: 18px;
+      box-shadow: 0 16px 40px rgba(29, 92, 73, 0.09);
     }
     .vet-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
     .vet-card-top h2 { font-size: 18px; font-weight: 800; }
@@ -141,108 +135,104 @@
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
+      transition: background 0.15s, color 0.15s;
     }
-    .pt-btn.active {
-      background: var(--green);
-      color: #fff;
-    }
+    .pt-btn.active { background: var(--green); color: #fff; }
 
     .pet-stage {
-      background: linear-gradient(180deg, #f4f8f5 0%, #ebe5d9 100%);
+      background: var(--stage-bg);
       border-radius: 18px;
-      padding: 14px 12px 10px;
+      overflow: hidden;
       position: relative;
-      margin-bottom: 14px;
-      text-align: center;
+      margin-bottom: 12px;
     }
-    .stage-hint {
-      font-size: 12px;
-      font-weight: 600;
+    .stage-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 6;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
       color: var(--green-dark);
-      margin-bottom: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      pointer-events: none;
     }
-    .pet-svg-wrap {
+    .pet-img-wrap {
       position: relative;
-      max-width: 310px;
-      margin: 0 auto;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
     }
-    .pet-svg { width: 100%; height: auto; display: block; }
+    .pet-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
 
-    /* Interactive Hotspots on Pet */
+    /* Interactive Hotspots */
     .hotspot {
       position: absolute;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.94);
       border: 2.5px solid var(--green);
       color: var(--green-dark);
-      font-size: 14px;
+      font-size: 17px;
       font-weight: 800;
       display: grid;
       place-items: center;
       cursor: pointer;
       transform: translate(-50%, -50%);
-      box-shadow: 0 4px 12px rgba(19, 64, 50, 0.22);
-      transition: transform 0.15s ease, background 0.15s ease;
+      box-shadow: 0 4px 14px rgba(19, 64, 50, 0.28);
+      transition: left 0.28s ease, top 0.28s ease, transform 0.15s ease, background 0.15s ease;
+      z-index: 5;
     }
     .hotspot::after {
       content: '';
       position: absolute;
-      inset: -5px;
+      inset: -6px;
       border-radius: 50%;
-      border: 2px solid rgba(29, 92, 73, 0.35);
-      animation: pulse 2s infinite;
+      border: 2px solid rgba(29, 92, 73, 0.45);
+      animation: pulse 2.2s infinite;
     }
     .hotspot.active {
       background: var(--green);
       color: #fff;
-      transform: translate(-50%, -50%) scale(1.14);
-      z-index: 4;
+      transform: translate(-50%, -50%) scale(1.18);
+      z-index: 7;
     }
     @keyframes pulse {
-      0% { transform: scale(0.95); opacity: 0.7; }
-      70% { transform: scale(1.25); opacity: 0; }
-      100% { transform: scale(1.25); opacity: 0; }
+      0% { transform: scale(0.92); opacity: 0.75; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.28); opacity: 0; }
     }
 
-    .zone-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
+    .zone-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .z-pill {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 11px; font-family: inherit; font-size: 12.5px; font-weight: 700;
+      color: var(--muted); cursor: pointer;
     }
-    .z-pill.active {
-      background: var(--green-soft);
-      border-color: var(--green);
-      color: var(--green-dark);
-    }
+    .z-pill.active { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); }
 
     .diag-card {
       background: var(--sand);
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px 16px;
       margin-bottom: 12px;
     }
     .diag-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 6px;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px;
     }
-    .diag-head strong { font-size: 16px; color: var(--ink); }
+    .diag-head strong { font-size: 15.5px; color: var(--ink); }
     .diag-price { font-size: 18px; font-weight: 800; color: var(--green-dark); white-space: nowrap; }
     .diag-desc { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
     .diag-meta { font-size: 12px; font-weight: 700; color: var(--green); }
@@ -287,8 +277,8 @@
     }
     @media (max-width: 560px) {
       .nav-actions .btn { display: none; }
-      .hero { padding: 16px 0 36px; }
-      .vet-card { padding: 15px; border-radius: 20px; }
+      .hero { padding: 14px 0 34px; }
+      .vet-card { padding: 14px; border-radius: 20px; }
       .messenger-row { grid-template-columns: 1fr; }
       .p-item { flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 16px; }
       .loc-card { padding: 22px; }
@@ -297,7 +287,7 @@
 </head>
 <body>
   <div class="demo-bar">
-    Интерактивный прототип для ветклиники <strong>«Сурикат»</strong> · Нажмите на зону осмотра на питомце
+    Интерактивный прототип для ветклиники <strong>«Сурикат»</strong> · Нажмите на точку осмотра на питомце
   </div>
 
   <header>
@@ -333,7 +323,7 @@
           <div class="trust-badge">★ 5,0 на Яндекс Картах · 428 отзывов</div>
           <h1>Бережная ветеринарная помощь рядом с домом</h1>
           <p class="hero-text">
-            Отметьте на карте питомца, что его беспокоит — сразу подскажем нужного врача, ориентировочную стоимость и запишем в удобное время без очереди.
+            Нажмите на нужную точку на питомце — сразу покажем, какой врач нужен, ориентировочную стоимость приёма и запишем без очереди.
           </p>
           <div class="hero-cta">
             <a href="#prices" class="btn btn-primary">Смотреть весь прайс</a>
@@ -345,7 +335,7 @@
           </div>
         </div>
 
-        <!-- VISUAL HOOK: INTERACTIVE PET HEALTH CARD -->
+        <!-- VISUAL HOOK: 3D CARTOON PET INTERACTIVE CHECKUP -->
         <div class="vet-card">
           <div class="vet-card-top">
             <h2>Что беспокоит питомца?</h2>
@@ -356,67 +346,32 @@
           </div>
 
           <div class="pet-stage">
-            <div class="stage-hint">Нажмите на точку на силуэте или выберите тему ниже</div>
-            <div class="pet-svg-wrap">
-              <!-- Cat Silhouette -->
-              <svg id="svgCat" class="pet-svg" viewBox="0 0 320 210" fill="none" aria-label="Схема осмотра кошки">
-                <ellipse cx="160" cy="186" rx="115" ry="12" fill="rgba(29,92,73,0.12)"/>
-                <!-- Tail -->
-                <path d="M236 122 C268 118, 286 90, 276 62 C272 52, 260 54, 263 66 C268 84, 255 104, 232 108" stroke="#1d5c49" stroke-width="14" stroke-linecap="round"/>
-                <!-- Body -->
-                <path d="M98 94 C122 86, 198 84, 230 100 C248 110, 248 144, 232 154 L230 180 C230 186, 214 186, 214 180 L212 154 L132 154 L126 180 C126 186, 110 186, 110 180 L108 146 C94 136, 88 112, 98 94 Z" fill="#1d5c49"/>
-                <!-- Back legs accent -->
-                <path d="M196 154 L192 180 C192 186, 178 186, 178 180 L180 154 Z" fill="#154738"/>
-                <path d="M144 154 L140 180 C140 186, 126 186, 126 180 L128 154 Z" fill="#154738"/>
-                <!-- Head & Ears -->
-                <path d="M72 60 L66 30 L92 46 C100 44, 110 46, 116 50 L128 32 L128 62 C136 74, 134 94, 118 104 C102 114, 74 112, 64 96 C56 84, 62 68, 72 60 Z" fill="#1d5c49"/>
-                <!-- Soft eyes & nose -->
-                <circle cx="82" cy="76" r="3" fill="#e3f1ec"/>
-                <circle cx="104" cy="76" r="3" fill="#e3f1ec"/>
-                <path d="M89 87 L95 87 L92 91 Z" fill="#f0ebe1"/>
-              </svg>
-
-              <!-- Dog Silhouette (hidden by default) -->
-              <svg id="svgDog" class="pet-svg" viewBox="0 0 320 210" fill="none" style="display:none;" aria-label="Схема осмотра собаки">
-                <ellipse cx="162" cy="186" rx="118" ry="12" fill="rgba(29,92,73,0.12)"/>
-                <!-- Tail -->
-                <path d="M238 108 C258 96, 272 78, 276 62" stroke="#1d5c49" stroke-width="13" stroke-linecap="round"/>
-                <!-- Body -->
-                <path d="M102 92 C132 86, 206 86, 238 98 C254 106, 254 142, 236 152 L234 180 C234 186, 218 186, 218 180 L214 150 L132 150 L126 180 C126 186, 110 186, 110 180 L108 142 C94 130, 92 106, 102 92 Z" fill="#1d5c49"/>
-                <!-- Back legs -->
-                <path d="M198 150 L194 180 C194 186, 180 186, 180 180 L182 150 Z" fill="#154738"/>
-                <path d="M144 150 L140 180 C140 186, 126 186, 126 180 L128 150 Z" fill="#154738"/>
-                <!-- Dog Head, Snout & Floppy Ear -->
-                <path d="M68 62 C72 44, 96 40, 116 48 C132 54, 138 74, 132 94 L110 106 L74 102 L50 96 C44 94, 44 82, 52 78 L66 74 Z" fill="#1d5c49"/>
-                <path d="M104 54 C118 56, 124 74, 118 92 C110 96, 100 90, 98 76 Z" fill="#134032"/>
-                <circle cx="80" cy="70" r="3.2" fill="#e3f1ec"/>
-                <circle cx="49" cy="84" r="4" fill="#134032"/>
-              </svg>
-
-              <!-- 5 Interactive Hotspots -->
-              <button type="button" class="hotspot active" data-zone="ears" style="left:31%; top:24%;" title="Уши и глаза">1</button>
-              <button type="button" class="hotspot" data-zone="teeth" style="left:22%; top:46%;" title="Зубы и пасть">2</button>
-              <button type="button" class="hotspot" data-zone="belly" style="left:56%; top:58%;" title="Живот и ЖКТ">3</button>
-              <button type="button" class="hotspot" data-zone="paws" style="left:38%; top:82%;" title="Лапы и кожа">4</button>
-              <button type="button" class="hotspot" data-zone="vaccine" style="left:72%; top:44%;" title="Прививки и чек-ап">5</button>
+            <div class="stage-pill">Нажмите на «+» на питомце</div>
+            <div class="pet-img-wrap">
+              <img id="petImage" class="pet-img" src="assets/cat.jpg" alt="Интерактивная карта осмотра питомца" />
+              <button type="button" class="hotspot active" data-zone="ears" aria-label="Уши и глаза">✓</button>
+              <button type="button" class="hotspot" data-zone="teeth" aria-label="Зубы и пасть">+</button>
+              <button type="button" class="hotspot" data-zone="belly" aria-label="Живот и ЖКТ">+</button>
+              <button type="button" class="hotspot" data-zone="paws" aria-label="Лапы и кожа">+</button>
+              <button type="button" class="hotspot" data-zone="vaccine" aria-label="Прививки и чек-ап">+</button>
             </div>
           </div>
 
           <div class="zone-pills" id="zonePills">
-            <button type="button" class="z-pill active" data-zone="ears">1. Уши и глаза</button>
-            <button type="button" class="z-pill" data-zone="teeth">2. Зубы</button>
-            <button type="button" class="z-pill" data-zone="belly">3. Живот / УЗИ</button>
-            <button type="button" class="z-pill" data-zone="paws">4. Лапы / кожа</button>
-            <button type="button" class="z-pill" data-zone="vaccine">5. Прививки</button>
+            <button type="button" class="z-pill active" data-zone="ears">Уши и глаза</button>
+            <button type="button" class="z-pill" data-zone="teeth">Зубы</button>
+            <button type="button" class="z-pill" data-zone="belly">Живот / УЗИ</button>
+            <button type="button" class="z-pill" data-zone="paws">Лапы / кожа</button>
+            <button type="button" class="z-pill" data-zone="vaccine">Прививки</button>
           </div>
 
           <div class="diag-card">
             <div class="diag-head">
-              <strong id="diagTitle">Осмотр ушей и глаз (отоскопия)</strong>
+              <strong id="diagTitle">Осмотр ушей и глаз</strong>
               <span class="diag-price" id="diagPrice">от 1 500 ₽</span>
             </div>
-            <p class="diag-desc" id="diagDesc">Проверяем на отит, ушного клеща, аллергию и воспаления. Сразу делаем обработку и подбираем капли.</p>
-            <div class="diag-meta" id="diagMeta">Приём терапевта · 30 минут · Без лишних анализов</div>
+            <p class="diag-desc" id="diagDesc">Чешет уши, трясёт головой или слезятся глаза? Проводим бережную отоскопию, проверяем на воспаление и сразу назначаем лечение.</p>
+            <div class="diag-meta" id="diagMeta">Приём терапевта · 30 мин</div>
           </div>
 
           <div class="messenger-row">
@@ -470,6 +425,29 @@
   </footer>
 
   <script>
+    const petConfig = {
+      'Кошка': {
+        img: 'assets/cat.jpg',
+        coords: {
+          ears:    { x: 30, y: 22 },
+          teeth:   { x: 19, y: 37 },
+          belly:   { x: 51, y: 61 },
+          paws:    { x: 35, y: 82 },
+          vaccine: { x: 57, y: 44 }
+        }
+      },
+      'Собака': {
+        img: 'assets/dog.jpg',
+        coords: {
+          ears:    { x: 36, y: 30 },
+          teeth:   { x: 21, y: 38 },
+          belly:   { x: 55, y: 63 },
+          paws:    { x: 39, y: 82 },
+          vaccine: { x: 58, y: 48 }
+        }
+      }
+    };
+
     const zones = {
       ears: {
         title: 'Осмотр ушей и глаз',
@@ -528,11 +506,26 @@
 
     let curPet = 'Кошка';
     let curZone = 'ears';
+    const petImage = document.getElementById('petImage');
+
+    function placeHotspots() {
+      const cfg = petConfig[curPet];
+      petImage.src = cfg.img;
+      document.querySelectorAll('.hotspot').forEach(h => {
+        const pos = cfg.coords[h.dataset.zone];
+        h.style.left = pos.x + '%';
+        h.style.top = pos.y + '%';
+      });
+    }
 
     function selectZone(key) {
       curZone = key;
       const z = zones[key];
-      document.querySelectorAll('.hotspot').forEach(h => h.classList.toggle('active', h.dataset.zone === key));
+      document.querySelectorAll('.hotspot').forEach(h => {
+        const active = h.dataset.zone === key;
+        h.classList.toggle('active', active);
+        h.textContent = active ? '✓' : '+';
+      });
       document.querySelectorAll('.z-pill').forEach(p => p.classList.toggle('active', p.dataset.zone === key));
       document.getElementById('diagTitle').textContent = z.title;
       document.getElementById('diagPrice').textContent = z.price;
@@ -549,8 +542,7 @@
         document.querySelectorAll('.pt-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         curPet = btn.dataset.pet;
-        document.getElementById('svgCat').style.display = curPet === 'Кошка' ? 'block' : 'none';
-        document.getElementById('svgDog').style.display = curPet === 'Собака' ? 'block' : 'none';
+        placeHotspots();
       });
     });
 
@@ -578,6 +570,9 @@
         renderCat(t.dataset.cat);
       });
     });
+
+    placeHotspots();
+    selectZone('ears');
   </script>
 </body>
 </html>
