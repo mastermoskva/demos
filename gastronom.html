@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gastronom — Салон красоты у м. Филатов Луг · Бьюти-сет и онлайн-запись</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f4;
+      --card: #ffffff;
+      --sand: #efe7de;
+      --ink: #271f1b;
+      --muted: #6c5f58;
+      --wine: #6e3140;
+      --wine-hover: #562330;
+      --gold: #b88f5b;
+      --line: #e5dcd3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
+
+    .demo-bar {
+      background: #271f1b;
+      color: #e5dbd3;
+      font-size: 12px;
+      padding: 7px 14px;
+      text-align: center;
+    }
+    .demo-bar strong { color: #f3c6cf; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+    header {
+      background: rgba(250, 247, 244, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 12px; }
+    .brand { text-decoration: none; color: var(--ink); }
+    .brand strong { font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 700; letter-spacing: 0.04em; line-height: 1; display: block; }
+    .brand span { font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--wine); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 999px; font-family: inherit; font-size: 14px;
+      font-weight: 500; text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .btn-wine { background: var(--wine); color: #fff; }
+    .btn-wine:hover { background: var(--wine-hover); }
+    .btn-outline { background: transparent; border-color: var(--ink); color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: #fff; }
+
+    /* Hero + Interactive Beauty Tasting Menu */
+    .hero { padding: 32px 0 56px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .hero-note { font-size: 12.5px; color: var(--wine); font-weight: 500; margin-bottom: 10px; }
+    h1 { font-size: clamp(36px, 5.6vw, 58px); line-height: 1.02; margin-bottom: 16px; }
+    .hero-desc { font-size: 15.5px; color: var(--muted); max-width: 44ch; margin-bottom: 24px; }
+    .score-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--sand); border: 1px solid var(--line);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; margin-bottom: 20px;
+    }
+    .score-pill b { color: var(--wine); }
+
+    /* VISUAL HOOK: GASTRONOM BEAUTY MENU / CERTIFICATE CARD */
+    .menu-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 18px 44px rgba(39, 31, 27, 0.08);
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 18px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Mode 1: Tasting Set */
+    .set-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .dish-list { display: grid; gap: 8px; margin-bottom: 16px; }
+    .dish {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dish.active {
+      background: #fdf6f7;
+      border-color: var(--wine);
+    }
+    .dish-left { display: flex; align-items: center; gap: 10px; }
+    .dish-dot {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 1.5px solid #bfa99c; display: grid; place-items: center;
+      font-size: 11px; color: #fff; flex-shrink: 0;
+    }
+    .dish.active .dish-dot { background: var(--wine); border-color: var(--wine); }
+    .dish strong { display: block; font-size: 14px; font-weight: 600; line-height: 1.25; }
+    .dish small { font-size: 12px; color: var(--muted); }
+    .dish-price { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--wine); white-space: nowrap; }
+
+    .check-slip {
+      background: var(--sand);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .slip-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .slip-lbl { font-size: 12px; color: var(--muted); display: block; }
+    .slip-sum { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1; }
+    .slip-time { text-align: right; font-size: 13px; font-weight: 600; color: var(--wine); }
+    .compliment {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px dashed var(--gold);
+      font-size: 12.5px;
+      color: #6b4e29;
+      display: none;
+    }
+    .compliment.show { display: block; }
+
+    /* Mode 2: Interactive Gift Certificate */
+    .cert-panel { display: none; }
+    .cert-preview {
+      background: linear-gradient(145deg, #2d221e 0%, #1d1614 100%);
+      color: #f7efe8;
+      border-radius: 18px;
+      padding: 24px 20px;
+      position: relative;
+      margin-bottom: 16px;
+      border: 1px solid #4a3a33;
+      box-shadow: 0 14px 28px rgba(39, 31, 27, 0.25);
+      overflow: hidden;
+    }
+    .cert-preview::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(184, 143, 91, 0.45);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .cert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .cert-brand { font-family: 'Cormorant Garamond', serif; font-size: 26px; letter-spacing: 0.05em; }
+    .cert-tag { font-size: 11px; color: #d8be98; letter-spacing: 0.08em; }
+    .cert-to { font-size: 12px; color: #bcae9f; margin-bottom: 2px; }
+    .cert-name { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-style: italic; color: #fff; line-height: 1.1; margin-bottom: 18px; min-height: 34px; }
+    .cert-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 12px;
+    }
+    .cert-val { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 700; color: #e8cfa7; line-height: 1; }
+    .cert-addr { font-size: 11px; color: #bcae9f; text-align: right; }
+
+    .nom-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .nom-btn {
+      padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--bg); font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer;
+    }
+    .nom-btn.active { background: var(--wine); border-color: var(--wine); color: #fff; }
+    .cert-input {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--bg); font-family: inherit; font-size: 14px; color: var(--ink); margin-bottom: 14px;
+    }
+    .cert-input:focus { outline: none; border-color: var(--wine); }
+
+    /* Full Menu & Contacts */
+    section { padding: 48px 0; }
+    .sec-head { margin-bottom: 22px; }
+    .sec-head h2 { font-size: clamp(30px, 4.4vw, 40px); line-height: 1.05; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+
+    .menu-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .m-tab {
+      background: var(--card); border: 1px solid var(--line); padding: 8px 15px; border-radius: 999px;
+      font-family: inherit; font-size: 13.5px; color: var(--muted); cursor: pointer;
+    }
+    .m-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .menu-item {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 18px 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+    }
+    .menu-item strong { display: block; font-size: 15px; margin-bottom: 3px; }
+    .menu-item span { font-size: 13px; color: var(--muted); }
+    .menu-right { text-align: right; flex-shrink: 0; }
+    .menu-price { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--wine); line-height: 1; }
+    .menu-dur { font-size: 11.5px; color: var(--muted); }
+
+    .visit-card {
+      background: var(--ink); color: #f6efe9; border-radius: 22px; padding: 34px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center;
+    }
+    .visit-card h2 { font-size: 34px; line-height: 1.05; margin-bottom: 10px; }
+    .visit-card p { color: #cbbfb7; font-size: 14.5px; margin-bottom: 18px; }
+    .v-list { list-style: none; display: grid; gap: 8px; font-size: 14.5px; }
+    .v-list a { color: #f3c6cf; text-decoration: none; }
+
+    footer { padding: 20px 0 32px; font-size: 12.5px; color: var(--muted); }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-grid, .menu-grid, .visit-card { grid-template-columns: 1fr; }
+      .hero-grid .menu-card { order: -1; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 16px 0 36px; }
+      .menu-card { padding: 16px; border-radius: 20px; }
+      .nom-row { grid-template-columns: repeat(2, 1fr); }
+      .visit-card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    Интерактивный прототип для салона <strong>Gastronom</strong> · Соберите бьюти-сет или подарочный сертификат
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <strong>Gastronom</strong>
+        <span>beauty space · Филатов Луг</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#builder">Бьюти-сет</a></li>
+        <li><a href="#menu">Меню услуг</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <a href="https://n1306090.yclients.com" target="_blank" rel="noopener" class="btn btn-wine" style="padding:9px 16px;">Запись 24/7</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="builder">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-note">ул. Малое Понизовье, 9, корп. 3 · м. Филатов Луг</div>
+          <h1>Эстетика, вкус и забота о себе в одном пространстве</h1>
+          <p class="hero-desc">
+            Соберите свой идеальный визит как дегустационный сет: выберите процедуры, узнайте точное время в салоне и сразу забронируйте удобное окно в YCLIENTS.
+          </p>
+          <div class="score-pill">★ <b>5,0</b> · 281 отзыв на Яндекс Картах</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://n1306090.yclients.com" target="_blank" rel="noopener" class="btn btn-wine">Выбрать мастера в YCLIENTS</a>
+            <a href="#menu" class="btn btn-outline">Полный прайс</a>
+          </div>
+        </div>
+
+        <!-- VISUAL HOOK: INTERACTIVE BEAUTY SET + LIVE GIFT CERTIFICATE -->
+        <div class="menu-card">
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" id="btnModeSet">Собрать бьюти-сет</button>
+            <button type="button" class="mode-btn" id="btnModeCert">Подарочный сертификат</button>
+          </div>
+
+          <!-- MODE 1: SET BUILDER -->
+          <div id="setPanel">
+            <p class="set-sub">Отметьте процедуры — посчитаем время визита и сумму:</p>
+            <div class="dish-list" id="dishList">
+              <div class="dish active" data-price="2400" data-min="90">
+                <div class="dish-left">
+                  <span class="dish-dot">✓</span>
+                  <div><strong>Маникюр + снятие + гель-лак</strong><small>1 ч 30 мин</small></div>
+                </div>
+                <div class="dish-price">2 400 ₽</div>
+              </div>
+              <div class="dish" data-price="3100" data-min="100">
+                <div class="dish-left">
+                  <span class="dish-dot">✓</span>
+                  <div><strong>Смарт-педикюр с покрытием</strong><small>1 ч 40 мин</small></div>
+                </div>
+                <div class="dish-price">3 100 ₽</div>
+              </div>
+              <div class="dish active" data-price="1500" data-min="45">
+                <div class="dish-left">
+                  <span class="dish-dot">✓</span>
+                  <div><strong>Архитектура и окрашивание бровей</strong><small>45 мин</small></div>
+                </div>
+                <div class="dish-price">1 500 ₽</div>
+              </div>
+              <div class="dish" data-price="2500" data-min="60">
+                <div class="dish-left">
+                  <span class="dish-dot">✓</span>
+                  <div><strong>Женская стрижка и укладка</strong><small>1 ч</small></div>
+                </div>
+                <div class="dish-price">2 500 ₽</div>
+              </div>
+              <div class="dish" data-price="3200" data-min="60">
+                <div class="dish-left">
+                  <span class="dish-dot">✓</span>
+                  <div><strong>Спа-уход для волос «Блеск»</strong><small>1 ч</small></div>
+                </div>
+                <div class="dish-price">3 200 ₽</div>
+              </div>
+            </div>
+
+            <div class="check-slip">
+              <div class="slip-row">
+                <div>
+                  <span class="slip-lbl">Ваш персональный сет</span>
+                  <div class="slip-sum" id="setSum">3 900 ₽</div>
+                </div>
+                <div class="slip-time" id="setTime">Время: 2 ч 15 мин</div>
+              </div>
+              <div class="compliment show" id="complimentBox">
+                ✨ Отличный сет (2+ процедуры): можно записаться на комплекс в один визит с комплиментарным кофе
+              </div>
+            </div>
+
+            <a href="https://n1306090.yclients.com" target="_blank" rel="noopener" class="btn btn-wine" style="width:100%;">Записаться на этот сет в YCLIENTS</a>
+          </div>
+
+          <!-- MODE 2: LIVE GIFT CERTIFICATE -->
+          <div class="cert-panel" id="certPanel">
+            <div class="cert-preview">
+              <div class="cert-top">
+                <div class="cert-brand">Gastronom</div>
+                <div class="cert-tag">GIFT CERTIFICATE</div>
+              </div>
+              <div class="cert-to">Для особенного человека:</div>
+              <div class="cert-name" id="certRecipient">Анны</div>
+              <div class="cert-bottom">
+                <div class="cert-val" id="certVal">5 000 ₽</div>
+                <div class="cert-addr">ул. Малое Понизовье, 9к3<br>м. Филатов Луг</div>
+              </div>
+            </div>
+
+            <div class="nom-row" id="nomRow">
+              <button type="button" class="nom-btn" data-val="3 000 ₽">3 000 ₽</button>
+              <button type="button" class="nom-btn active" data-val="5 000 ₽">5 000 ₽</button>
+              <button type="button" class="nom-btn" data-val="10 000 ₽">10 000 ₽</button>
+              <button type="button" class="nom-btn" data-val="15 000 ₽">15 000 ₽</button>
+            </div>
+            <input type="text" id="certNameInput" class="cert-input" placeholder="Имя получателя (например, Мария)" />
+            <a href="tel:+79587150154" class="btn btn-wine" style="width:100%;">Оформить сертификат по телефону</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" style="padding-top:12px;">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Меню услуг</h2>
+          <p>Актуальное расписание мастеров и свободные окна всегда открыты в онлайн-записи.</p>
+        </div>
+        <div class="menu-tabs" id="menuTabs">
+          <button type="button" class="m-tab active" data-tab="nails">Маникюр и педикюр</button>
+          <button type="button" class="m-tab" data-tab="hair">Волосы</button>
+          <button type="button" class="m-tab" data-tab="brows">Брови и ресницы</button>
+          <button type="button" class="m-tab" data-tab="care">Уход</button>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section id="contacts" style="padding-top:12px;">
+      <div class="container">
+        <div class="visit-card">
+          <div>
+            <h2>Ждём вас в Gastronom</h2>
+            <p>Запись открыта круглосуточно через YCLIENTS — без лишних звонков и ожидания ответа.</p>
+            <ul class="v-list">
+              <li><strong>Адрес:</strong> Москва, ул. Малое Понизовье, 9, корп. 3</li>
+              <li><strong>Телефон:</strong> <a href="tel:+79587150154">+7 (958) 715-01-54</a></li>
+              <li><strong>Онлайн-запись:</strong> <a href="https://n1306090.yclients.com" target="_blank" rel="noopener">YCLIENTS салона</a></li>
+            </ul>
+          </div>
+          <div style="display:grid; gap:10px;">
+            <a href="https://n1306090.yclients.com" target="_blank" rel="noopener" class="btn btn-wine" style="width:100%;">Записаться онлайн</a>
+            <a href="https://yandex.ru/maps/org/gastronom/16057372696/" target="_blank" rel="noopener" class="btn" style="background:rgba(255,255,255,0.1); color:#fff; width:100%;">Отзывы на Яндекс Картах (5,0)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>Салон красоты Gastronom · ул. Малое Понизовье, 9, корп. 3</span>
+      <span>Демо-прототип сайта</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mode switching
+    const btnModeSet = document.getElementById('btnModeSet');
+    const btnModeCert = document.getElementById('btnModeCert');
+    const setPanel = document.getElementById('setPanel');
+    const certPanel = document.getElementById('certPanel');
+
+    btnModeSet.addEventListener('click', () => {
+      btnModeSet.classList.add('active');
+      btnModeCert.classList.remove('active');
+      setPanel.style.display = 'block';
+      certPanel.style.display = 'none';
+    });
+    btnModeCert.addEventListener('click', () => {
+      btnModeCert.classList.add('active');
+      btnModeSet.classList.remove('active');
+      setPanel.style.display = 'none';
+      certPanel.style.display = 'block';
+    });
+
+    // Set Builder logic
+    const dishes = document.querySelectorAll('.dish');
+    const setSum = document.getElementById('setSum');
+    const setTime = document.getElementById('setTime');
+    const complimentBox = document.getElementById('complimentBox');
+
+    function updateSet() {
+      let sum = 0, mins = 0, cnt = 0;
+      dishes.forEach(d => {
+        if (d.classList.contains('active')) {
+          sum += Number(d.dataset.price);
+          mins += Number(d.dataset.min);
+          cnt++;
+        }
+      });
+      setSum.textContent = sum.toLocaleString('ru-RU') + ' ₽';
+      if (mins === 0) {
+        setTime.textContent = 'Выберите процедуры';
+      } else {
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        setTime.textContent = 'Время: ' + (h ? h + ' ч ' : '') + (m ? m + ' мин' : '');
+      }
+      complimentBox.classList.toggle('show', cnt >= 2);
+    }
+
+    dishes.forEach(d => {
+      d.addEventListener('click', () => {
+        d.classList.toggle('active');
+        updateSet();
+      });
+    });
+
+    // Certificate logic
+    document.querySelectorAll('.nom-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.nom-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        document.getElementById('certVal').textContent = b.dataset.val;
+      });
+    });
+    document.getElementById('certNameInput').addEventListener('input', e => {
+      const val = e.target.value.trim();
+      document.getElementById('certRecipient').textContent = val || 'Анны';
+    });
+
+    // Full Menu Tabs
+    const services = {
+      nails: [
+        { name: 'Маникюр + снятие + гель-лак', desc: 'Выравнивание, чистый комбинированный маникюр', price: '2 400 ₽', dur: '1 ч 30 мин' },
+        { name: 'Смарт-педикюр с покрытием', desc: 'Обработка стопы дисками и стойкое покрытие', price: '3 100 ₽', dur: '1 ч 40 мин' },
+        { name: 'Гигиенический / японский маникюр', desc: 'Уход без покрытия с натуральным блеском', price: '1 600 ₽', dur: '50 мин' },
+        { name: 'Укрепление ногтей гелем', desc: 'Архитектура и прочность', price: 'от 600 ₽', dur: '+20 мин' }
+      ],
+      hair: [
+        { name: 'Женская стрижка и укладка', desc: 'Подбор формы и уход по типу волос', price: 'от 2 500 ₽', dur: '1 ч' },
+        { name: 'Окрашивание в один тон', desc: 'Бережный краситель и уход', price: 'от 5 500 ₽', dur: '2 ч' },
+        { name: 'Сложное окрашивание (AirTouch)', desc: 'Плавная растяжка цвета', price: 'от 9 500 ₽', dur: '3–4 ч' },
+        { name: 'Спа-восстановление волос', desc: 'Питание и зеркальный блеск', price: 'от 3 200 ₽', dur: '1 ч' }
+      ],
+      brows: [
+        { name: 'Архитектура и окрашивание бровей', desc: 'Коррекция + краска или хна', price: '1 500 ₽', dur: '45 мин' },
+        { name: 'Долговременная укладка бровей', desc: 'Ламинирование, коррекция, уход', price: '2 300 ₽', dur: '1 ч' },
+        { name: 'Ламинирование ресниц', desc: 'Изгиб, окрашивание и ботокс', price: '2 600 ₽', dur: '1 ч 15 мин' },
+        { name: 'Сет: брови + ресницы', desc: 'Выгодный комплекс за один визит', price: '4 200 ₽', dur: '1 ч 45 мин' }
+      ],
+      care: [
+        { name: 'Комбинированная чистка лица', desc: 'Деликатное очищение и маска', price: '3 800 ₽', dur: '1 ч 20 мин' },
+        { name: 'Скульптурный массаж лица', desc: 'Снятие отёчности и тонус кожи', price: '2 900 ₽', dur: '50 мин' }
+      ]
+    };
+
+    const grid = document.getElementById('menuGrid');
+    function render(key) {
+      grid.innerHTML = services[key].map(s => `
+        <div class="menu-item">
+          <div><strong>${s.name}</strong><span>${s.desc}</span></div>
+          <div class="menu-right"><div class="menu-price">${s.price}</div><div class="menu-dur">${s.dur}</div></div>
+        </div>
+      `).join('');
+    }
+    render('nails');
+    document.querySelectorAll('.m-tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.m-tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        render(t.dataset.tab);
+      });
+    });
+  </script>
+</body>
+</html>

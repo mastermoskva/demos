@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Атц77 — Интерактивный расчёт покраски и кузовного ремонта (Сосенки, м. Ольховая)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #13161b;
+      --bg-panel: #1b2028;
+      --bg-light: #f2f4f7;
+      --white: #ffffff;
+      --ink: #13161b;
+      --muted: #5d6573;
+      --muted-dark: #9ba3b2;
+      --accent: #ea580c;
+      --accent-glow: rgba(234, 88, 12, 0.45);
+      --accent-hover: #c2410c;
+      --line: #dce1e8;
+      --line-dark: #2c3340;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--bg-light);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .demo-bar {
+      background: #0b0d11;
+      color: #9ba3b2;
+      font-size: 12px;
+      padding: 7px 14px;
+      text-align: center;
+      border-bottom: 1px solid #222732;
+    }
+    .demo-bar strong { color: #fb923c; font-weight: 600; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    header {
+      background: rgba(19, 22, 27, 0.94);
+      backdrop-filter: blur(10px);
+      color: var(--white);
+      border-bottom: 1px solid var(--line-dark);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 19px;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+    }
+    .brand-text span { font-size: 11px; color: var(--muted-dark); display: block; }
+    .nav-links { display: flex; gap: 22px; list-style: none; }
+    .nav-links a { color: #d1d5db; text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+    .nav-phone { display: flex; align-items: center; gap: 10px; }
+    .phone-link {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--accent); color: var(--white); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost { background: transparent; color: var(--white); border: 1px solid #3f4756; }
+    .btn-ghost:hover { border-color: #fff; }
+
+    /* Hero + Interactive Car Booth */
+    .hero {
+      background: var(--bg-dark);
+      color: var(--white);
+      padding: 28px 0 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 75% 30%, rgba(234, 88, 12, 0.13), transparent 52%),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px) 0 0 / 40px 40px;
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line-dark);
+      padding: 6px 12px;
+      font-size: 12px;
+      color: #e5e7eb;
+      margin-bottom: 14px;
+    }
+    .rating-pill b { color: #facc15; }
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(30px, 5vw, 50px);
+      line-height: 1.05;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero-lead {
+      font-size: 15px;
+      color: #cbd5e1;
+      max-width: 48ch;
+      margin-bottom: 22px;
+    }
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-top: 1px solid var(--line-dark);
+      padding-top: 20px;
+      margin-top: 24px;
+    }
+    .fact strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 24px;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .fact span { font-size: 12px; color: var(--muted-dark); display: block; margin-top: 2px; }
+
+    /* Interactive Car Configurator */
+    .booth-card {
+      background: var(--bg-panel);
+      border: 1px solid #303746;
+      border-top: 3px solid var(--accent);
+      padding: 20px;
+    }
+    .booth-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .booth-head h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+    }
+    .reset-btn {
+      background: transparent;
+      border: 1px solid #3b4252;
+      color: #9ba3b2;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { color: #fff; border-color: #6b7280; }
+
+    .booth-stage {
+      background: radial-gradient(ellipse at center, #252c38 0%, #14181f 75%);
+      border: 1px solid #2b3240;
+      padding: 16px 12px 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .tap-hint {
+      font-size: 12px;
+      color: #fb923c;
+      background: rgba(234, 88, 12, 0.12);
+      border: 1px solid rgba(234, 88, 12, 0.35);
+      padding: 5px 11px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .live-badge {
+      min-height: 28px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 8px;
+    }
+    .live-badge span.price-pill {
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* SVG Car Styling */
+    .car-svg {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .car-part {
+      fill: #374151;
+      stroke: #64748b;
+      stroke-width: 1.8;
+      cursor: pointer;
+      transition: fill 0.18s ease, stroke 0.18s ease, filter 0.18s ease;
+    }
+    .car-part:hover {
+      fill: #4b5563;
+      stroke: #fb923c;
+    }
+    .car-part.selected {
+      fill: #ea580c;
+      stroke: #fed7aa;
+      stroke-width: 2.2;
+      filter: drop-shadow(0 0 8px rgba(234, 88, 12, 0.65));
+    }
+    .car-label {
+      fill: #cbd5e1;
+      font-family: 'Golos Text', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      pointer-events: none;
+      text-anchor: middle;
+    }
+    .car-part.selected + .car-label,
+    .car-label.active-lbl {
+      fill: #ffffff;
+    }
+    .car-glass {
+      fill: #0f172a;
+      stroke: #334155;
+      stroke-width: 1.5;
+      pointer-events: none;
+    }
+    .car-wheel {
+      fill: #0b0d11;
+      stroke: #334155;
+      stroke-width: 1.5;
+      pointer-events: none;
+    }
+
+    /* Selected tags */
+    .selected-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      min-height: 28px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(234, 88, 12, 0.16);
+      border: 1px solid rgba(234, 88, 12, 0.5);
+      color: #fed7aa;
+      font-size: 12px;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+    .chip b { color: #fff; font-weight: 700; }
+    .chip-empty { font-size: 12px; color: var(--muted-dark); padding: 4px 0; }
+
+    .damage-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .dmg-btn {
+      background: #12151b;
+      border: 1px solid #303746;
+      color: #cbd5e1;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+    }
+    .dmg-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .estimate-bar {
+      background: #101318;
+      border: 1px solid #2a313e;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .estimate-bar small { display: block; font-size: 11px; color: var(--muted-dark); }
+    .estimate-bar .sum {
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      color: #fff;
+      line-height: 1.05;
+    }
+    .estimate-bar .days {
+      text-align: right;
+      font-size: 13px;
+      color: #86efac;
+      font-weight: 600;
+    }
+
+    .car-input {
+      width: 100%;
+      padding: 11px 12px;
+      background: #101318;
+      border: 1px solid #323948;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .car-input:focus { outline: none; border-color: var(--accent); }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2 { font-family: 'Oswald', sans-serif; font-size: clamp(26px, 4vw, 36px); margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 52ch; }
+
+    .price-table { background: var(--white); border: 1px solid var(--line); }
+    .price-row {
+      display: grid;
+      grid-template-columns: 1.6fr 0.8fr 0.8fr;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-row strong { display: block; font-size: 15px; }
+    .price-row span { font-size: 13px; color: var(--muted); }
+    .price-time { font-size: 13px; color: var(--muted); }
+    .price-val { font-family: 'Oswald', sans-serif; font-size: 20px; text-align: right; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .step-card { background: var(--white); border: 1px solid var(--line); padding: 20px; }
+    .step-num { font-family: 'Oswald', sans-serif; font-size: 26px; color: var(--accent); line-height: 1; margin-bottom: 10px; }
+    .step-card h3 { font-size: 16px; margin-bottom: 6px; }
+    .step-card p { font-size: 13.5px; color: var(--muted); }
+
+    .contact-band { background: var(--bg-dark); color: var(--white); padding: 48px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
+    .contact-list { list-style: none; margin: 18px 0 24px; display: grid; gap: 10px; font-size: 15px; color: #d1d5db; }
+    .contact-list strong { color: #fff; display: inline-block; min-width: 86px; }
+
+    footer { background: #0b0d11; color: var(--muted-dark); font-size: 12px; padding: 18px 0; border-top: 1px solid var(--line-dark); }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid .booth-card { order: -1; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .nav-phone .btn { display: none; }
+      .hero { padding: 18px 0 36px; }
+      .booth-card { padding: 14px; }
+      .hero-facts { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .fact strong { font-size: 20px; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .price-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 16px; }
+      .price-val { text-align: left; color: var(--accent); }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    Интерактивный прототип сайта для <strong>Атц77</strong> · Нажимайте прямо на элементы автомобиля
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">77</span>
+        <span class="brand-text">
+          <strong>АТЦ 77</strong>
+          <span>Кузовной ремонт · Сосенки</span>
+        </span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#car-calc">Схема расчёта</a></li>
+        <li><a href="#prices">Прайс</a></li>
+        <li><a href="#process">Этапы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <div class="nav-phone">
+        <a href="tel:+79652299834" class="phone-link">+7 (965) 229-98-34</a>
+        <a href="https://t.me/atc_77" target="_blank" rel="noopener" class="btn btn-primary" style="padding:9px 14px;">Telegram</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="car-calc">
+      <div class="container hero-grid">
+        <div>
+          <div class="rating-pill"><b>★ 4,8</b> <span>386 оценок на Яндекс Картах · д. Сосенки, 77</span></div>
+          <h1>Кузовной ремонт и покраска с попаданием в цвет</h1>
+          <p class="hero-lead">
+            Восстанавливаем геометрию кузова, убираем вмятины и красим в профессиональной камере в 5 минутах от м. Ольховая. Нажмите на повреждённые детали машины — и сразу узнаете ориентировочную цену.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="https://t.me/atc_77" target="_blank" rel="noopener" class="btn btn-primary">Отправить фото в Telegram</a>
+            <a href="#prices" class="btn btn-ghost">Прайс-лист</a>
+          </div>
+          <div class="hero-facts">
+            <div class="fact"><strong>10 мин</strong><span>Точная оценка по фото в чате</span></div>
+            <div class="fact"><strong>12 мес</strong><span>Гарантия на покраску и ЛКП</span></div>
+            <div class="fact"><strong>5 мин</strong><span>От м. Ольховая и Калужского ш.</span></div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE CAR VISUAL HOOK -->
+        <div class="booth-card">
+          <div class="booth-head">
+            <h2>Нажмите на элементы кузова</h2>
+            <button type="button" class="reset-btn" id="resetCar">Сбросить</button>
+          </div>
+
+          <div class="booth-stage">
+            <div class="tap-hint">Тапните на любую деталь машины — покажем цену покраски</div>
+            <div class="live-badge" id="liveBadge">
+              <span>Выбрано: Передний бампер</span>
+              <span class="price-pill">от 11 000 ₽</span>
+            </div>
+
+            <svg class="car-svg" viewBox="0 0 320 470" role="img" aria-label="Интерактивная схема автомобиля">
+              <!-- Subtle floor shadow -->
+              <ellipse cx="160" cy="238" rx="118" ry="218" fill="rgba(0,0,0,0.45)" />
+
+              <!-- Wheels (decorative) -->
+              <rect class="car-wheel" x="42" y="88" width="18" height="62" rx="6" />
+              <rect class="car-wheel" x="260" y="88" width="18" height="62" rx="6" />
+              <rect class="car-wheel" x="42" y="318" width="18" height="62" rx="6" />
+              <rect class="car-wheel" x="260" y="318" width="18" height="62" rx="6" />
+
+              <!-- Front Bumper -->
+              <path class="car-part selected" data-id="bumper-f" data-name="Передний бампер" data-price="11000"
+                d="M72 48 C92 18, 228 18, 248 48 L254 74 C215 62, 105 62, 66 74 Z" />
+              <text class="car-label" x="160" y="48">Пер. бампер</text>
+
+              <!-- Headlights -->
+              <path d="M74 56 L102 64 L96 74 L70 68 Z" fill="#f8fafc" opacity="0.7" pointer-events="none"/>
+              <path d="M246 56 L218 64 L224 74 L250 68 Z" fill="#f8fafc" opacity="0.7" pointer-events="none"/>
+
+              <!-- Front Left Fender -->
+              <path class="car-part" data-id="fender-fl" data-name="Левое переднее крыло" data-price="12500"
+                d="M66 77 L98 73 L95 168 L62 168 C58 135, 58 102, 66 77 Z" />
+              <text class="car-label" x="78" y="128">Крыло</text>
+
+              <!-- Front Right Fender -->
+              <path class="car-part" data-id="fender-fr" data-name="Правое переднее крыло" data-price="12500"
+                d="M254 77 L222 73 L225 168 L258 168 C262 135, 262 102, 254 77 Z" />
+              <text class="car-label" x="242" y="128">Крыло</text>
+
+              <!-- Hood -->
+              <path class="car-part" data-id="hood" data-name="Капот" data-price="16000"
+                d="M102 72 C135 66, 185 66, 218 72 L221 158 C185 151, 135 151, 99 158 Z" />
+              <text class="car-label" x="160" y="118">Капот</text>
+
+              <!-- Windshield -->
+              <path class="car-glass" d="M100 164 C135 157, 185 157, 220 164 L212 206 C182 201, 138 201, 108 206 Z" />
+              <!-- Side Mirrors -->
+              <path d="M58 174 L42 180 L44 192 L62 188 Z" fill="#475569" stroke="#64748b" pointer-events="none"/>
+              <path d="M262 174 L278 180 L276 192 L258 188 Z" fill="#475569" stroke="#64748b" pointer-events="none"/>
+
+              <!-- Left Front Door -->
+              <path class="car-part" data-id="door-fl" data-name="Левая передняя дверь" data-price="13500"
+                d="M62 173 L96 173 L100 258 L60 258 Z" />
+              <text class="car-label" x="79" y="220">Дверь</text>
+
+              <!-- Right Front Door -->
+              <path class="car-part" data-id="door-fr" data-name="Правая передняя дверь" data-price="13500"
+                d="M258 173 L224 173 L220 258 L260 258 Z" />
+              <text class="car-label" x="241" y="220">Дверь</text>
+
+              <!-- Roof -->
+              <rect class="car-part" data-id="roof" data-name="Крыша" data-price="17000"
+                x="106" y="211" width="108" height="106" rx="10" />
+              <text class="car-label" x="160" y="268">Крыша</text>
+
+              <!-- Left Rear Door -->
+              <path class="car-part" data-id="door-rl" data-name="Левая задняя дверь" data-price="13500"
+                d="M60 263 L100 263 L100 338 L62 338 Z" />
+              <text class="car-label" x="80" y="305">Дверь</text>
+
+              <!-- Right Rear Door -->
+              <path class="car-part" data-id="door-rr" data-name="Правая задняя дверь" data-price="13500"
+                d="M260 263 L220 263 L220 338 L258 338 Z" />
+              <text class="car-label" x="240" y="305">Дверь</text>
+
+              <!-- Rear Glass -->
+              <path class="car-glass" d="M108 322 C138 326, 182 326, 212 322 L220 364 C185 370, 135 370, 100 364 Z" />
+
+              <!-- Left Rear Fender -->
+              <path class="car-part" data-id="fender-rl" data-name="Левое заднее крыло" data-price="14000"
+                d="M62 342 L98 342 L96 410 L68 408 C60 388, 59 364, 62 342 Z" />
+              <text class="car-label" x="79" y="382">Арка</text>
+
+              <!-- Right Rear Fender -->
+              <path class="car-part" data-id="fender-rr" data-name="Правое заднее крыло" data-price="14000"
+                d="M258 342 L222 342 L224 410 L252 408 C260 388, 261 364, 258 342 Z" />
+              <text class="car-label" x="241" y="382">Арка</text>
+
+              <!-- Trunk -->
+              <path class="car-part" data-id="trunk" data-name="Крышка багажника" data-price="13000"
+                d="M102 370 C136 375, 184 375, 218 370 L218 412 C184 416, 136 416, 102 412 Z" />
+              <text class="car-label" x="160" y="397">Багажник</text>
+
+              <!-- Rear Bumper -->
+              <path class="car-part" data-id="bumper-r" data-name="Задний бампер" data-price="11000"
+                d="M68 416 C110 422, 210 422, 252 416 L246 442 C216 458, 104 458, 74 442 Z" />
+              <text class="car-label" x="160" y="439">Зад. бампер</text>
+
+              <!-- Taillights -->
+              <rect x="74" y="416" width="24" height="7" rx="2" fill="#ef4444" opacity="0.85" pointer-events="none"/>
+              <rect x="222" y="416" width="24" height="7" rx="2" fill="#ef4444" opacity="0.85" pointer-events="none"/>
+            </svg>
+          </div>
+
+          <div class="selected-chips" id="selectedChips"></div>
+
+          <div class="damage-row" id="damageRow">
+            <button type="button" class="dmg-btn active" data-mult="1" data-label="Царапина / покраска">Царапина</button>
+            <button type="button" class="dmg-btn" data-mult="1.35" data-label="Вмятина + покраска">Вмятина</button>
+            <button type="button" class="dmg-btn" data-mult="1.7" data-label="Сильный удар / стапель">После ДТП</button>
+          </div>
+
+          <div class="estimate-bar">
+            <div>
+              <small>Ориентир с подбором краски</small>
+              <div class="sum" id="estSum">от 11 000 ₽</div>
+            </div>
+            <div class="days" id="estDays">1–2 дня</div>
+          </div>
+
+          <input type="text" id="carModel" class="car-input" placeholder="Марка и модель авто (например, Kia K5)" />
+          <button type="button" id="sendTgBtn" class="btn btn-primary" style="width:100%;">Отправить расчёт и фото в Telegram</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Прайс на основные работы</h2>
+          <p>В цену включены материалы, подбор цвета спектрофотометром и сушка в покрасочной камере.</p>
+        </div>
+        <div class="price-table">
+          <div class="price-row">
+            <div><strong>Покраска бампера (снятие/установка)</strong><span>Подготовка, грунтовка, окрас, лакировка</span></div>
+            <div class="price-time">1–2 дня</div>
+            <div class="price-val">от 11 000 ₽</div>
+          </div>
+          <div class="price-row">
+            <div><strong>Ремонт и покраска двери или крыла</strong><span>Выправление вмятин, арматурные работы</span></div>
+            <div class="price-time">2 дня</div>
+            <div class="price-val">от 12 500 ₽</div>
+          </div>
+          <div class="price-row">
+            <div><strong>Локальная покраска сколов и притёртостей</strong><span>Сохранение заводского слоя на большей части детали</span></div>
+            <div class="price-time">от 4 часов</div>
+            <div class="price-val">от 6 000 ₽</div>
+          </div>
+          <div class="price-row">
+            <div><strong>Стапельные работы после ДТП</strong><span>Восстановление геометрии кузова и зазоров</span></div>
+            <div class="price-time">от 3 дней</div>
+            <div class="price-val">по осмотру</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" style="padding-top:0;">
+      <div class="container">
+        <div class="sec-head"><h2>Как проходит ремонт</h2></div>
+        <div class="steps-grid">
+          <div class="step-card"><div class="step-num">01</div><h3>Оценка по фото</h3><p>Присылаете фото в Telegram — называем вилку цены и сроки за 10 минут.</p></div>
+          <div class="step-card"><div class="step-num">02</div><h3>Фиксируем смету</h3><p>Осматриваем авто в Сосенках и согласуем итоговую стоимость до старта.</p></div>
+          <div class="step-card"><div class="step-num">03</div><h3>Фотоотчёт</h3><p>Отправляем фото после рихтовки, грунтовки и выхода из малярной камеры.</p></div>
+          <div class="step-card"><div class="step-num">04</div><h3>Оплата по факту</h3><p>Проверяете зазоры и оттенок при дневном свете, даём гарантию 12 месяцев.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contacts">
+      <div class="container contact-grid">
+        <div>
+          <h2 style="font-family:'Oswald',sans-serif; font-size:32px; line-height:1.1;">Бесплатный осмотр в Сосенках</h2>
+          <ul class="contact-list">
+            <li><strong>Адрес:</strong> Москва, д. Сосенки, 77 (5 мин от м. Ольховая)</li>
+            <li><strong>Телефон:</strong> <a href="tel:+79652299834" style="color:#fff;">+7 (965) 229-98-34</a></li>
+            <li><strong>Telegram:</strong> <a href="https://t.me/atc_77" target="_blank" rel="noopener" style="color:#fb923c;">@atc_77</a></li>
+            <li><strong>Отзывы:</strong> 4,8 на Яндекс Картах (386 оценок)</li>
+          </ul>
+        </div>
+        <div style="display:grid; gap:10px;">
+          <a href="https://t.me/atc_77" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Написать в Telegram @atc_77</a>
+          <a href="https://yandex.ru/maps/org/atts77/92957958044/" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%;">Открыть на Яндекс Картах</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>Атц77 · Кузовной ремонт · д. Сосенки, 77</span>
+      <span>Демо-прототип сайта</span>
+    </div>
+  </footer>
+
+  <script>
+    const parts = document.querySelectorAll('.car-part');
+    const dmgBtns = document.querySelectorAll('.dmg-btn');
+    const chipsBox = document.getElementById('selectedChips');
+    const liveBadge = document.getElementById('liveBadge');
+    const estSum = document.getElementById('estSum');
+    const estDays = document.getElementById('estDays');
+
+    let mult = 1;
+    let dmgLabel = 'Царапина / покраска';
+
+    function renderState(lastEl) {
+      const selected = [...parts].filter(p => p.classList.contains('selected'));
+
+      if (lastEl) {
+        const pPrice = Math.round((Number(lastEl.dataset.price) * mult) / 500) * 500;
+        const status = lastEl.classList.contains('selected') ? 'Добавлено:' : 'Убрано:';
+        liveBadge.innerHTML = `<span>${status} ${lastEl.dataset.name}</span><span class="price-pill">от ${pPrice.toLocaleString('ru-RU')} ₽</span>`;
+      } else if (selected.length === 0) {
+        liveBadge.innerHTML = `<span style="color:#9ba3b2">Нажмите на любую деталь машины</span>`;
+      }
+
+      if (selected.length === 0) {
+        chipsBox.innerHTML = '<span class="chip-empty">Детали не выбраны — коснитесь кузова выше</span>';
+        estSum.textContent = '0 ₽';
+        estDays.textContent = 'Выберите деталь';
+        return;
+      }
+
+      chipsBox.innerHTML = selected.map(el => {
+        const val = Math.round((Number(el.dataset.price) * mult) / 500) * 500;
+        return `<span class="chip" data-remove="${el.dataset.id}">${el.dataset.name} <b>${val.toLocaleString('ru-RU')} ₽</b> ×</span>`;
+      }).join('');
+
+      chipsBox.querySelectorAll('.chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          const target = document.querySelector(`.car-part[data-id="${ch.dataset.remove}"]`);
+          if (target) {
+            target.classList.remove('selected');
+            renderState(target);
+          }
+        });
+      });
+
+      const base = selected.reduce((sum, el) => sum + Number(el.dataset.price), 0);
+      const total = Math.round((base * mult) / 500) * 500;
+      estSum.textContent = 'от ' + total.toLocaleString('ru-RU') + ' ₽';
+      estDays.textContent = selected.length === 1 && mult === 1 ? '1–2 дня' : (selected.length <= 2 ? '2–3 дня' : '3–5 дней');
+    }
+
+    parts.forEach(p => {
+      p.addEventListener('click', () => {
+        p.classList.toggle('selected');
+        renderState(p);
+      });
+    });
+
+    dmgBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        dmgBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        mult = Number(btn.dataset.mult);
+        dmgLabel = btn.dataset.label;
+        renderState();
+      });
+    });
+
+    document.getElementById('resetCar').addEventListener('click', () => {
+      parts.forEach(p => p.classList.remove('selected'));
+      renderState();
+    });
+
+    document.getElementById('sendTgBtn').addEventListener('click', () => {
+      const selected = [...parts].filter(p => p.classList.contains('selected')).map(p => p.dataset.name);
+      const car = document.getElementById('carModel').value.trim() || 'уточню в чате';
+      const msg = `Здравствуйте! Рассчитал ремонт на схеме Атц77:\nАвто: ${car}\nДетали: ${selected.join(', ') || 'покажу на фото'}\nПовреждение: ${dmgLabel}\nОриентир: ${estSum.textContent}\nСейчас пришлю фото.`;
+      window.open('https://t.me/atc_77?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+
+    renderState();
+  </script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Сурикат — Ветеринарная клиника в Коммунарке (м. Потапово)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f9f7;
+      --surface: #ffffff;
+      --sand: #f0ebe1;
+      --green: #1d5c49;
+      --green-dark: #134032;
+      --green-soft: #e3f1ec;
+      --warm: #d97706;
+      --ink: #1a2420;
+      --muted: #56645e;
+      --line: #dde5e0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .demo-bar {
+      background: var(--green-dark);
+      color: #d6ebe3;
+      font-size: 12px;
+      padding: 7px 14px;
+      text-align: center;
+    }
+    .demo-bar strong { color: #fff; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+    header {
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--green); color: #fff; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand strong { display: block; font-size: 18px; font-weight: 800; line-height: 1.05; }
+    .brand span { font-size: 11px; color: var(--muted); }
+    .nav-links { display: flex; gap: 22px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .phone { text-decoration: none; color: var(--ink); font-weight: 700; font-size: 14px; white-space: nowrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 18px; border-radius: 12px; font-family: inherit; font-size: 14px;
+      font-weight: 700; text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-soft { background: var(--green-soft); color: var(--green-dark); }
+    .btn-soft:hover { background: #d0e7df; }
+
+    /* Hero + Interactive Pet Checkup Card */
+    .hero { padding: 28px 0 48px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .trust-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--green-soft); color: var(--green-dark);
+      padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.4vw, 42px);
+      line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px;
+    }
+    .hero-text { font-size: 15.5px; color: var(--muted); max-width: 46ch; margin-bottom: 22px; }
+    .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .hero-meta {
+      display: grid; gap: 8px; font-size: 13.5px; color: var(--muted);
+      padding-top: 18px; border-top: 1px solid var(--line);
+    }
+
+    /* VISUAL HOOK: PET HEALTH CARD */
+    .vet-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(29, 92, 73, 0.08);
+    }
+    .vet-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .vet-card-top h2 { font-size: 18px; font-weight: 800; }
+    .pet-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .pt-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pt-btn.active {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .pet-stage {
+      background: linear-gradient(180deg, #f4f8f5 0%, #ebe5d9 100%);
+      border-radius: 18px;
+      padding: 14px 12px 10px;
+      position: relative;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .stage-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+    .pet-svg-wrap {
+      position: relative;
+      max-width: 310px;
+      margin: 0 auto;
+    }
+    .pet-svg { width: 100%; height: auto; display: block; }
+
+    /* Interactive Hotspots on Pet */
+    .hotspot {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      border: 2.5px solid var(--green);
+      color: var(--green-dark);
+      font-size: 14px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 4px 12px rgba(19, 64, 50, 0.22);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .hotspot::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 2px solid rgba(29, 92, 73, 0.35);
+      animation: pulse 2s infinite;
+    }
+    .hotspot.active {
+      background: var(--green);
+      color: #fff;
+      transform: translate(-50%, -50%) scale(1.14);
+      z-index: 4;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+
+    .zone-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .z-pill {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .z-pill.active {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green-dark);
+    }
+
+    .diag-card {
+      background: var(--sand);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .diag-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .diag-head strong { font-size: 16px; color: var(--ink); }
+    .diag-price { font-size: 18px; font-weight: 800; color: var(--green-dark); white-space: nowrap; }
+    .diag-desc { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .diag-meta { font-size: 12px; font-weight: 700; color: var(--green); }
+
+    .messenger-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Prices */
+    section { padding: 44px 0; }
+    .sec-title { font-size: clamp(24px, 3.6vw, 32px); font-weight: 800; margin-bottom: 6px; }
+    .sec-sub { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+      padding: 8px 15px; font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .tab.active { background: var(--green); border-color: var(--green); color: #fff; }
+    .price-list { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    .p-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 16px 20px; border-bottom: 1px solid var(--line);
+    }
+    .p-item:last-child { border-bottom: none; }
+    .p-item strong { display: block; font-size: 15px; }
+    .p-item span { font-size: 13px; color: var(--muted); }
+    .p-cost { font-size: 16px; font-weight: 800; color: var(--green-dark); white-space: nowrap; }
+
+    .loc-card {
+      background: var(--green); color: #fff; border-radius: 22px; padding: 32px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center;
+    }
+    .loc-card p { color: #d6ebe3; margin: 8px 0 18px; font-size: 15px; }
+    .loc-info { list-style: none; display: grid; gap: 8px; font-size: 14.5px; }
+    .loc-info a { color: #fff; font-weight: 700; }
+
+    footer { padding: 20px 0 32px; color: var(--muted); font-size: 12.5px; }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-grid, .loc-card { grid-template-columns: 1fr; }
+      .hero-grid .vet-card { order: -1; }
+    }
+    @media (max-width: 560px) {
+      .nav-actions .btn { display: none; }
+      .hero { padding: 16px 0 36px; }
+      .vet-card { padding: 15px; border-radius: 20px; }
+      .messenger-row { grid-template-columns: 1fr; }
+      .p-item { flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 16px; }
+      .loc-card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    Интерактивный прототип для ветклиники <strong>«Сурикат»</strong> · Нажмите на зону осмотра на питомце
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c4.5 0 8-3 8-7 0-2.5-1.5-4.5-3.5-5.5L12 11 7.5 8.5C5.5 9.5 4 11.5 4 14c0 4 3.5 7 8 7Z"/>
+            <circle cx="8" cy="5.5" r="1.8"/><circle cx="16" cy="5.5" r="1.8"/>
+          </svg>
+        </span>
+        <div>
+          <strong>Сурикат</strong>
+          <span>Ветклиника · Потапово</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#checkup">Подбор приёма</a></li>
+        <li><a href="#prices">Прайс</a></li>
+        <li><a href="#contacts">Адрес</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="tel:+79965171431" class="phone">+7 (996) 517-14-31</a>
+        <a href="#checkup" class="btn btn-primary" style="padding:9px 14px;">Записаться</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="checkup">
+      <div class="container hero-grid">
+        <div>
+          <div class="trust-badge">★ 5,0 на Яндекс Картах · 428 отзывов</div>
+          <h1>Бережная ветеринарная помощь рядом с домом</h1>
+          <p class="hero-text">
+            Отметьте на карте питомца, что его беспокоит — сразу подскажем нужного врача, ориентировочную стоимость и запишем в удобное время без очереди.
+          </p>
+          <div class="hero-cta">
+            <a href="#prices" class="btn btn-primary">Смотреть весь прайс</a>
+            <a href="tel:+79965171431" class="btn btn-soft">Позвонить врачу</a>
+          </div>
+          <div class="hero-meta">
+            <span>📍 пос. Коммунарка, ул. Александры Монаховой, 94, корп. 2</span>
+            <span>🚇 7 минут от метро Потапово</span>
+          </div>
+        </div>
+
+        <!-- VISUAL HOOK: INTERACTIVE PET HEALTH CARD -->
+        <div class="vet-card">
+          <div class="vet-card-top">
+            <h2>Что беспокоит питомца?</h2>
+            <div class="pet-toggle" id="petToggle">
+              <button type="button" class="pt-btn active" data-pet="Кошка">Кошка</button>
+              <button type="button" class="pt-btn" data-pet="Собака">Собака</button>
+            </div>
+          </div>
+
+          <div class="pet-stage">
+            <div class="stage-hint">Нажмите на точку на силуэте или выберите тему ниже</div>
+            <div class="pet-svg-wrap">
+              <!-- Cat Silhouette -->
+              <svg id="svgCat" class="pet-svg" viewBox="0 0 320 210" fill="none" aria-label="Схема осмотра кошки">
+                <ellipse cx="160" cy="186" rx="115" ry="12" fill="rgba(29,92,73,0.12)"/>
+                <!-- Tail -->
+                <path d="M236 122 C268 118, 286 90, 276 62 C272 52, 260 54, 263 66 C268 84, 255 104, 232 108" stroke="#1d5c49" stroke-width="14" stroke-linecap="round"/>
+                <!-- Body -->
+                <path d="M98 94 C122 86, 198 84, 230 100 C248 110, 248 144, 232 154 L230 180 C230 186, 214 186, 214 180 L212 154 L132 154 L126 180 C126 186, 110 186, 110 180 L108 146 C94 136, 88 112, 98 94 Z" fill="#1d5c49"/>
+                <!-- Back legs accent -->
+                <path d="M196 154 L192 180 C192 186, 178 186, 178 180 L180 154 Z" fill="#154738"/>
+                <path d="M144 154 L140 180 C140 186, 126 186, 126 180 L128 154 Z" fill="#154738"/>
+                <!-- Head & Ears -->
+                <path d="M72 60 L66 30 L92 46 C100 44, 110 46, 116 50 L128 32 L128 62 C136 74, 134 94, 118 104 C102 114, 74 112, 64 96 C56 84, 62 68, 72 60 Z" fill="#1d5c49"/>
+                <!-- Soft eyes & nose -->
+                <circle cx="82" cy="76" r="3" fill="#e3f1ec"/>
+                <circle cx="104" cy="76" r="3" fill="#e3f1ec"/>
+                <path d="M89 87 L95 87 L92 91 Z" fill="#f0ebe1"/>
+              </svg>
+
+              <!-- Dog Silhouette (hidden by default) -->
+              <svg id="svgDog" class="pet-svg" viewBox="0 0 320 210" fill="none" style="display:none;" aria-label="Схема осмотра собаки">
+                <ellipse cx="162" cy="186" rx="118" ry="12" fill="rgba(29,92,73,0.12)"/>
+                <!-- Tail -->
+                <path d="M238 108 C258 96, 272 78, 276 62" stroke="#1d5c49" stroke-width="13" stroke-linecap="round"/>
+                <!-- Body -->
+                <path d="M102 92 C132 86, 206 86, 238 98 C254 106, 254 142, 236 152 L234 180 C234 186, 218 186, 218 180 L214 150 L132 150 L126 180 C126 186, 110 186, 110 180 L108 142 C94 130, 92 106, 102 92 Z" fill="#1d5c49"/>
+                <!-- Back legs -->
+                <path d="M198 150 L194 180 C194 186, 180 186, 180 180 L182 150 Z" fill="#154738"/>
+                <path d="M144 150 L140 180 C140 186, 126 186, 126 180 L128 150 Z" fill="#154738"/>
+                <!-- Dog Head, Snout & Floppy Ear -->
+                <path d="M68 62 C72 44, 96 40, 116 48 C132 54, 138 74, 132 94 L110 106 L74 102 L50 96 C44 94, 44 82, 52 78 L66 74 Z" fill="#1d5c49"/>
+                <path d="M104 54 C118 56, 124 74, 118 92 C110 96, 100 90, 98 76 Z" fill="#134032"/>
+                <circle cx="80" cy="70" r="3.2" fill="#e3f1ec"/>
+                <circle cx="49" cy="84" r="4" fill="#134032"/>
+              </svg>
+
+              <!-- 5 Interactive Hotspots -->
+              <button type="button" class="hotspot active" data-zone="ears" style="left:31%; top:24%;" title="Уши и глаза">1</button>
+              <button type="button" class="hotspot" data-zone="teeth" style="left:22%; top:46%;" title="Зубы и пасть">2</button>
+              <button type="button" class="hotspot" data-zone="belly" style="left:56%; top:58%;" title="Живот и ЖКТ">3</button>
+              <button type="button" class="hotspot" data-zone="paws" style="left:38%; top:82%;" title="Лапы и кожа">4</button>
+              <button type="button" class="hotspot" data-zone="vaccine" style="left:72%; top:44%;" title="Прививки и чек-ап">5</button>
+            </div>
+          </div>
+
+          <div class="zone-pills" id="zonePills">
+            <button type="button" class="z-pill active" data-zone="ears">1. Уши и глаза</button>
+            <button type="button" class="z-pill" data-zone="teeth">2. Зубы</button>
+            <button type="button" class="z-pill" data-zone="belly">3. Живот / УЗИ</button>
+            <button type="button" class="z-pill" data-zone="paws">4. Лапы / кожа</button>
+            <button type="button" class="z-pill" data-zone="vaccine">5. Прививки</button>
+          </div>
+
+          <div class="diag-card">
+            <div class="diag-head">
+              <strong id="diagTitle">Осмотр ушей и глаз (отоскопия)</strong>
+              <span class="diag-price" id="diagPrice">от 1 500 ₽</span>
+            </div>
+            <p class="diag-desc" id="diagDesc">Проверяем на отит, ушного клеща, аллергию и воспаления. Сразу делаем обработку и подбираем капли.</p>
+            <div class="diag-meta" id="diagMeta">Приём терапевта · 30 минут · Без лишних анализов</div>
+          </div>
+
+          <div class="messenger-row">
+            <button type="button" class="btn btn-primary" id="tgBook">Записаться в Telegram</button>
+            <button type="button" class="btn btn-soft" id="waBook">Написать в WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prices">
+      <div class="container">
+        <h2 class="sec-title">Прозрачный прайс клиники</h2>
+        <p class="sec-sub">Точный план и стоимость врач всегда согласует с вами до начала процедур.</p>
+        <div class="tabs" id="priceTabs">
+          <button type="button" class="tab active" data-cat="therapy">Терапия</button>
+          <button type="button" class="tab" data-cat="vaccine">Вакцинация</button>
+          <button type="button" class="tab" data-cat="diag">УЗИ и анализы</button>
+          <button type="button" class="tab" data-cat="surgery">Хирургия и уход</button>
+        </div>
+        <div class="price-list" id="priceList"></div>
+      </div>
+    </section>
+
+    <section id="contacts" style="padding-top:12px;">
+      <div class="container">
+        <div class="loc-card">
+          <div>
+            <h2 style="font-size:28px; font-weight:800; line-height:1.15;">Ждём вас и вашего питомца</h2>
+            <p>Напишите в Telegram или WhatsApp — подберём ближайшее окно без ожидания.</p>
+            <ul class="loc-info">
+              <li><strong>Адрес:</strong> пос. Коммунарка, ул. Александры Монаховой, 94, корп. 2</li>
+              <li><strong>Телефон:</strong> <a href="tel:+79965171431">+7 (996) 517-14-31</a></li>
+              <li><strong>Отзывы:</strong> <a href="https://yandex.ru/maps/org/surikat/15301026294/" target="_blank" rel="noopener">Яндекс Карты (5,0 · 428 оценок)</a></li>
+            </ul>
+          </div>
+          <div style="display:grid; gap:10px;">
+            <a href="https://t.me/+79965171431" target="_blank" rel="noopener" class="btn" style="background:#fff; color:var(--green-dark);">Написать в Telegram</a>
+            <a href="https://wa.me/79965171431" target="_blank" rel="noopener" class="btn" style="background:rgba(255,255,255,0.14); color:#fff;">Написать в WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>Ветклиника «Сурикат» · ул. Александры Монаховой, 94, корп. 2</span>
+      <span>Демо-прототип сайта</span>
+    </div>
+  </footer>
+
+  <script>
+    const zones = {
+      ears: {
+        title: 'Осмотр ушей и глаз',
+        price: 'от 1 500 ₽',
+        desc: 'Чешет уши, трясёт головой или слезятся глаза? Проводим бережную отоскопию, проверяем на воспаление и сразу назначаем лечение.',
+        meta: 'Приём терапевта · 30 мин'
+      },
+      teeth: {
+        title: 'Осмотр зубов и полости рта',
+        price: 'от 1 500 ₽',
+        desc: 'Запах изо рта, зубной камень или питомец стал хуже есть. Проверим состояние дёсен, при необходимости запишем на УЗ-чистку.',
+        meta: 'Терапевт / стоматология · 30 мин'
+      },
+      belly: {
+        title: 'Живот, ЖКТ и УЗИ',
+        price: 'от 2 200 ₽',
+        desc: 'Вялость, отказ от еды, рвота или расстройство пищеварения. Осмотр врача, при необходимости УЗИ брюшной полости и анализы крови.',
+        meta: 'Осмотр + диагностика · 40 мин'
+      },
+      paws: {
+        title: 'Лапы, кожа и шерсть',
+        price: 'от 1 200 ₽',
+        desc: 'Зуд, выпадение шерсти, порез подушечки или хромота. Также делаем аккуратную стрижку когтей и обработку от паразитов.',
+        meta: 'Осмотр / обработка · 20–30 мин'
+      },
+      vaccine: {
+        title: 'Ежегодная вакцинация и чек-ап',
+        price: 'от 2 200 ₽',
+        desc: 'Обязательный осмотр перед прививкой, качественные вакцины, отметка в ветпаспорте и рекомендации по защите от клещей.',
+        meta: 'Вакцинация + осмотр · 20 мин'
+      }
+    };
+
+    const catalog = {
+      therapy: [
+        { name: 'Первичный приём терапевта', desc: 'Осмотр, термометрия, сбор анамнеза, план лечения', price: '1 500 ₽' },
+        { name: 'Повторный приём', desc: 'Контроль динамики и корректировка назначений', price: '1 000 ₽' },
+        { name: 'Подкожная / внутримышечная инъекция', desc: 'Без учёта препарата', price: '350 ₽' }
+      ],
+      vaccine: [
+        { name: 'Комплексная вакцинация кошек', desc: 'Осмотр + отметка в ветпаспорте', price: 'от 2 200 ₽' },
+        { name: 'Комплексная вакцинация собак', desc: 'Осмотр + вакцина + регистрация', price: 'от 2 400 ₽' },
+        { name: 'Чипирование с внесением в базу', desc: 'Быстро и безболезненно', price: '1 800 ₽' }
+      ],
+      diag: [
+        { name: 'УЗИ брюшной полости', desc: 'С письменным заключением врача', price: '2 200 ₽' },
+        { name: 'Общий клинический анализ крови', desc: 'Забор и исследование', price: '1 100 ₽' },
+        { name: 'Биохимия крови (базовая)', desc: 'Печень, почки, обмен веществ', price: '1 900 ₽' }
+      ],
+      surgery: [
+        { name: 'Кастрация кота', desc: 'Анестезия и контроль выхода из наркоза', price: 'от 3 500 ₽' },
+        { name: 'Стерилизация кошки', desc: 'Аккуратный шов и рекомендации', price: 'от 6 500 ₽' },
+        { name: 'Стрижка когтей / чистка ушей', desc: 'Гигиенический уход', price: 'от 500 ₽' }
+      ]
+    };
+
+    let curPet = 'Кошка';
+    let curZone = 'ears';
+
+    function selectZone(key) {
+      curZone = key;
+      const z = zones[key];
+      document.querySelectorAll('.hotspot').forEach(h => h.classList.toggle('active', h.dataset.zone === key));
+      document.querySelectorAll('.z-pill').forEach(p => p.classList.toggle('active', p.dataset.zone === key));
+      document.getElementById('diagTitle').textContent = z.title;
+      document.getElementById('diagPrice').textContent = z.price;
+      document.getElementById('diagDesc').textContent = z.desc;
+      document.getElementById('diagMeta').textContent = z.meta;
+    }
+
+    document.querySelectorAll('.hotspot, .z-pill').forEach(el => {
+      el.addEventListener('click', () => selectZone(el.dataset.zone));
+    });
+
+    document.querySelectorAll('.pt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pt-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curPet = btn.dataset.pet;
+        document.getElementById('svgCat').style.display = curPet === 'Кошка' ? 'block' : 'none';
+        document.getElementById('svgDog').style.display = curPet === 'Собака' ? 'block' : 'none';
+      });
+    });
+
+    function buildMsg() {
+      return `Здравствуйте! Хочу записаться в ветклинику «Сурикат».\nПитомец: ${curPet}\nПричина обращения: ${zones[curZone].title}\nПодскажите, пожалуйста, ближайшее свободное время?`;
+    }
+    document.getElementById('tgBook').addEventListener('click', () => {
+      window.open('https://t.me/+79965171431?text=' + encodeURIComponent(buildMsg()), '_blank', 'noopener');
+    });
+    document.getElementById('waBook').addEventListener('click', () => {
+      window.open('https://wa.me/79965171431?text=' + encodeURIComponent(buildMsg()), '_blank', 'noopener');
+    });
+
+    const priceList = document.getElementById('priceList');
+    function renderCat(cat) {
+      priceList.innerHTML = catalog[cat].map(i => `
+        <div class="p-item"><div><strong>${i.name}</strong><span>${i.desc}</span></div><div class="p-cost">${i.price}</div></div>
+      `).join('');
+    }
+    renderCat('therapy');
+    document.querySelectorAll('.tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        renderCat(t.dataset.cat);
+      });
+    });
+  </script>
+</body>
+</html>

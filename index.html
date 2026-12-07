@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Демо-прототипы · Топ-5 бизнесов Новой Москвы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #f4f6f9; --card: #ffffff; --ink: #0f172a; --muted: #475569; --line: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; padding: 32px 16px 56px; }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    header { margin-bottom: 28px; }
+    h1 { font-size: clamp(24px, 4vw, 34px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 14.5px; max-width: 60ch; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .t-orange { background: #ffedd5; color: #c2410c; }
+    .t-green { background: #dcfce7; color: #166534; }
+    .t-blue { background: #dbeafe; color: #1e40af; }
+    .t-indigo { background: #e0e7ff; color: #3730a3; }
+    .t-wine { background: #fce7f3; color: #831843; }
+    .card h2 { font-size: 19px; margin-bottom: 4px; }
+    .meta { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+    .desc { font-size: 13.5px; color: #334155; }
+    .actions { display: flex; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; text-decoration: none; }
+    .btn-dark { background: #0f172a; color: #fff; flex: 1; }
+    .btn-sub { background: #f1f5f9; color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Топ-5 интерактивных демо-прототипов</h1>
+      <p>Личная витрина для быстрого просмотра. Внутри самих клиентских страниц нет ссылок на эту витрину и на другие компании.</p>
+    </header>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="tag t-orange">Автомалярка · м. Ольховая</span>
+          <h2>1. Атц77</h2>
+          <div class="meta">★ 4,8 (386 оценок) · д. Сосенки, 77</div>
+          <p class="desc">Хук: интерактивная схема автомобиля — нажимаешь на любую деталь кузова, видишь цену покраски и отправляешь расчёт в Telegram.</p>
+        </div>
+        <div class="actions">
+          <a href="atc77.html" class="btn btn-dark">Открыть</a>
+          <a href="https://yandex.ru/maps/org/atts77/92957958044/" target="_blank" rel="noopener" class="btn btn-sub">Карта</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="tag t-blue">Автосервис · м. Ольховая</span>
+          <h2>2. Sindika Plus</h2>
+          <div class="meta">★ 4,9 (753 оценки) · д. Сосенки, 7</div>
+          <p class="desc">Хук: планшет мастера-приёмщика с зажимом и бланком заказ-наряда на ТО — выбор пробега проставляет галочки, синяя печать и отправка в WhatsApp.</p>
+        </div>
+        <div class="actions">
+          <a href="sindika.html" class="btn btn-dark">Открыть</a>
+          <a href="https://yandex.ru/maps/org/sindika_plus/1731787382/" target="_blank" rel="noopener" class="btn btn-sub">Карта</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="tag t-green">Ветклиника · м. Потапово</span>
+          <h2>3. Сурикат</h2>
+          <div class="meta">★ 5,0 (428 оценок) · ул. А. Монаховой, 94к2</div>
+          <p class="desc">Хук: интерактивная медкарта с силуэтом кошки/собаки и 5 точками осмотра — тап по зоне сразу показывает процедуру, цену и запись.</p>
+        </div>
+        <div class="actions">
+          <a href="surikat.html" class="btn btn-dark">Открыть</a>
+          <a href="https://yandex.ru/maps/org/surikat/15301026294/" target="_blank" rel="noopener" class="btn btn-sub">Карта</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="tag t-indigo">Ремонт техники · м. Потапово</span>
+          <h2>4. ЧиниПро</h2>
+          <div class="meta">★ 5,0 (180 оценок) · ЖК Скандинавия</div>
+          <p class="desc">Хук: макет iPhone с кликабельными точками поломок и визуальными эффектами (трещина стекла, 9% заряда, капли воды, разъём).</p>
+        </div>
+        <div class="actions">
+          <a href="chinipro.html" class="btn btn-dark">Открыть</a>
+          <a href="https://yandex.ru/maps/org/chinipro/46472608895/" target="_blank" rel="noopener" class="btn btn-sub">Карта</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="tag t-wine">Салон красоты · м. Филатов Луг</span>
+          <h2>5. Gastronom</h2>
+          <div class="meta">★ 5,0 (281 оценка) · ул. М. Понизовье, 9к3</div>
+          <p class="desc">Хук: конструктор бьюти-сета (время визита + сумма + комплимент) и режим живого подарочного сертификата с вводом имени + YCLIENTS.</p>
+        </div>
+        <div class="actions">
+          <a href="gastronom.html" class="btn btn-dark">Открыть</a>
+          <a href="https://yandex.ru/maps/org/gastronom/16057372696/" target="_blank" rel="noopener" class="btn btn-sub">Карта</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>
