@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
   <style>
     :root {
       --bg-dark: #12151a;
@@ -142,36 +143,39 @@
     .stage-3d {
       position: relative;
       width: 100%;
-      height: 330px;
-      background: radial-gradient(ellipse at 50% 62%, #2b3342 0%, #141820 75%);
+      height: 340px;
+      background: #141820;
       border: 1px solid #2c3342;
       overflow: hidden;
       margin-bottom: 10px;
-      touch-action: none;
-      cursor: grab;
     }
-    .stage-3d:active { cursor: grabbing; }
-    #carCanvas { width: 100%; height: 100%; display: block; }
-
-    .hud-top {
+    #sfFrame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .stage-loader {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+      inset: 0;
+      background: #141820;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
-      pointer-events: none;
+      justify-content: center;
+      gap: 10px;
+      color: #cbd5e1;
+      font-size: 13px;
+      z-index: 6;
+      transition: opacity 0.35s ease;
     }
-    .hud-tip {
-      background: rgba(15, 18, 24, 0.8);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.12);
-      color: #e2e8f0;
-      font-size: 11.5px;
-      padding: 5px 10px;
+    .stage-loader.hidden { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 28px; height: 28px; border: 3px solid #2c3342; border-top-color: var(--accent);
+      border-radius: 50%; animation: spin 0.8s linear infinite;
     }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
     .hud-badge {
       position: absolute;
       bottom: 10px;
@@ -180,18 +184,22 @@
       display: flex;
       justify-content: center;
       pointer-events: none;
+      z-index: 4;
     }
     .hud-pill {
       background: rgba(15, 18, 24, 0.88);
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(234, 88, 12, 0.55);
+      border: 1px solid rgba(234, 88, 12, 0.6);
       color: #fff;
       font-size: 12.5px;
       font-weight: 600;
       padding: 6px 12px;
       display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
-      gap: 8px;
+      gap: 6px 8px;
+      max-width: 100%;
     }
     .hud-pill b {
       color: #fb923c;
@@ -224,17 +232,35 @@
       color: #fff;
     }
 
-    /* Selected chips */
-    .selected-chips {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; min-height: 28px;
+    /* Quick Element Selector Grid (synced with 3D camera + clicks!) */
+    .parts-lbl { font-size: 12px; color: var(--muted-dark); margin-bottom: 7px; display: block; }
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
     }
-    .chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(234, 88, 12, 0.16); border: 1px solid rgba(234, 88, 12, 0.5);
-      color: #fed7aa; font-size: 12px; padding: 4px 9px; cursor: pointer;
+    .p-btn {
+      background: #12151b;
+      border: 1px solid #2e3543;
+      color: #d1d5db;
+      padding: 8px 7px;
+      font-family: inherit;
+      font-size: 11.5px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.15s, background 0.15s;
     }
-    .chip b { color: #fff; white-space: nowrap; }
-    .chip-empty { font-size: 12px; color: var(--muted-dark); padding: 4px 0; }
+    .p-btn strong { font-size: 12px; font-weight: 600; color: #f1f5f9; line-height: 1.2; }
+    .p-btn small { font-size: 11px; color: var(--muted-dark); white-space: nowrap; }
+    .p-btn.active {
+      background: rgba(234, 88, 12, 0.18);
+      border-color: var(--accent);
+    }
+    .p-btn.active small { color: #fdba74; font-weight: 600; }
 
     .damage-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
     .dmg-btn {
@@ -298,9 +324,10 @@
       .nav-phone .btn { display: none; }
       .hero { padding: 14px 0 34px; }
       .booth-card { padding: 12px; }
-      .stage-3d { height: 275px; }
+      .stage-3d { height: 270px; }
       .views-row { gap: 4px; }
       .view-btn { font-size: 11px; padding: 7px 2px; }
+      .parts-grid { grid-template-columns: repeat(2, 1fr); }
       .hero-facts { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .fact strong { font-size: 20px; }
       .steps-grid { grid-template-columns: 1fr; }
@@ -311,7 +338,7 @@
 </head>
 <body>
   <div class="demo-bar">
-    Интерактивный 3D-прототип для <strong>Атц77</strong> · Крутите машину и нажимайте на детали
+    Интерактивный 3D-прототип для <strong>Атц77</strong> · Крутите 3D Hyundai Solaris и нажимайте на детали кузова
   </div>
 
   <header>
@@ -343,7 +370,7 @@
           <div class="rating-pill"><b>★ 4,8</b> <span>386 оценок на Яндекс Картах · д. Сосенки, 77</span></div>
           <h1>Кузовной ремонт и покраска с попаданием в цвет</h1>
           <p class="hero-lead">
-            Покрутите 3D-модель автомобиля или переключите ракурс (слева, справа, спереди, сзади) и нажмите на повреждённые элементы — сразу покажем стоимость покраски и подготовим заявку в Telegram.
+            Покрутите 3D-модель автомобиля, переключите ракурс или коснитесь повреждённых элементов прямо на машине — сразу покажем стоимость покраски и подготовим заявку в Telegram.
           </p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a href="https://t.me/atc_77" target="_blank" rel="noopener" class="btn btn-primary">Отправить фото в Telegram</a>
@@ -356,21 +383,22 @@
           </div>
         </div>
 
-        <!-- INTERACTIVE 3D CAR STUDIO -->
+        <!-- INTERACTIVE SKETCHFAB 3D VIEWER -->
         <div class="booth-card">
           <div class="booth-head">
-            <h2>3D-выбор элементов кузова</h2>
+            <h2>3D-осмотр и расчёт покраски</h2>
             <button type="button" class="reset-btn" id="resetCar">Сбросить</button>
           </div>
 
-          <div class="stage-3d" id="stage3d">
-            <canvas id="carCanvas"></canvas>
-            <div class="hud-top">
-              <span class="hud-tip">↻ Крутите пальцем · Тап по детали = расчёт</span>
+          <div class="stage-3d">
+            <iframe id="sfFrame" title="3D-модель Hyundai Solaris" allow="autoplay; fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen></iframe>
+            <div class="stage-loader" id="stageLoader">
+              <div class="spinner"></div>
+              <span>Загружаем 3D-модель автомобиля…</span>
             </div>
             <div class="hud-badge">
               <div class="hud-pill" id="hudPill">
-                <span>Нажмите на любую деталь машины</span>
+                <span>Нажмите на элемент машины или выберите ниже</span>
               </div>
             </div>
           </div>
@@ -383,7 +411,18 @@
             <button type="button" class="view-btn" data-view="rear">Сзади</button>
           </div>
 
-          <div class="selected-chips" id="selectedChips"></div>
+          <span class="parts-lbl">Тап по 3D-машине или выберите элементы (камера повернётся к детали):</span>
+          <div class="parts-grid" id="partsGrid">
+            <button type="button" class="p-btn active" data-id="bumper-f"><strong>Передний бампер</strong><small>от 11 000 ₽</small></button>
+            <button type="button" class="p-btn" data-id="hood"><strong>Капот</strong><small>от 16 000 ₽</small></button>
+            <button type="button" class="p-btn" data-id="fender-f"><strong>Переднее крыло</strong><small>от 12 500 ₽</small></button>
+            <button type="button" class="p-btn" data-id="door"><strong>Дверь (пер./зад.)</strong><small>от 13 500 ₽</small></button>
+            <button type="button" class="p-btn" data-id="fender-r"><strong>Заднее крыло / арка</strong><small>от 14 000 ₽</small></button>
+            <button type="button" class="p-btn" data-id="roof"><strong>Крыша</strong><small>от 17 000 ₽</small></button>
+            <button type="button" class="p-btn" data-id="trunk"><strong>Крышка багажника</strong><small>от 13 000 ₽</small></button>
+            <button type="button" class="p-btn" data-id="bumper-r"><strong>Задний бампер</strong><small>от 11 000 ₽</small></button>
+            <button type="button" class="p-btn" data-id="sill"><strong>Порог</strong><small>от 10 500 ₽</small></button>
+          </div>
 
           <div class="damage-row" id="damageRow">
             <button type="button" class="dmg-btn active" data-mult="1" data-label="Царапина / покраска">Царапина</button>
@@ -394,12 +433,12 @@
           <div class="estimate-bar">
             <div>
               <small>Ориентир с подбором краски</small>
-              <div class="sum" id="estSum">от 12 500 ₽</div>
+              <div class="sum" id="estSum">от 11 000 ₽</div>
             </div>
             <div class="days" id="estDays">1–2 дня</div>
           </div>
 
-          <input type="text" id="carModel" class="car-input" placeholder="Марка и модель авто (например, Kia K5)" />
+          <input type="text" id="carModel" class="car-input" placeholder="Марка и модель авто (например, Hyundai Solaris)" />
           <button type="button" id="sendTgBtn" class="btn btn-primary" style="width:100%;">Отправить расчёт и фото в Telegram</button>
         </div>
       </div>
@@ -474,349 +513,194 @@
     </div>
   </footer>
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
+  <script>
+    const MODEL_UID = '941bb3326cb84d79bd2f326592d788a3';
 
-  <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    const PARTS = {
+      'bumper-f': { name: 'Передний бампер', price: 11000, view: 'front' },
+      'hood':     { name: 'Капот', price: 16000, view: 'front' },
+      'fender-f': { name: 'Переднее крыло', price: 12500, view: 'iso' },
+      'door':     { name: 'Дверь', price: 13500, view: 'left' },
+      'fender-r': { name: 'Заднее крыло / арка', price: 14000, view: 'right' },
+      'roof':     { name: 'Крыша', price: 17000, view: 'iso' },
+      'trunk':    { name: 'Крышка багажника', price: 13000, view: 'rear' },
+      'bumper-r': { name: 'Задний бампер', price: 11000, view: 'rear' },
+      'sill':     { name: 'Порог', price: 10500, view: 'left' }
+    };
 
-    const stage = document.getElementById('stage3d');
-    const canvas = document.getElementById('carCanvas');
-    const hudPill = document.getElementById('hudPill');
-    const chipsBox = document.getElementById('selectedChips');
-    const estSum = document.getElementById('estSum');
-    const estDays = document.getElementById('estDays');
-
+    const selectedIds = new Set(['bumper-f']);
     let mult = 1;
     let dmgLabel = 'Царапина / покраска';
-    const selectedIds = new Set(['fender-fl']);
+    let sfApi = null;
+    let modelCenter = [0, 0, 0];
+    let modelRadius = 4.5;
+    let baseTheta = 0; // azimuth of author's default front-left 3/4 view
+    let baseElevZ = 0.8;
 
-    // --- Three.js Scene ---
-    const scene = new THREE.Scene();
+    const hudPill = document.getElementById('hudPill');
+    const estSum = document.getElementById('estSum');
+    const estDays = document.getElementById('estDays');
+    const loader = document.getElementById('stageLoader');
 
-    const camera = new THREE.PerspectiveCamera(34, stage.clientWidth / stage.clientHeight, 0.1, 100);
-    camera.position.set(-4.3, 1.85, 3.6);
-
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(stage.clientWidth, stage.clientHeight, false);
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
-    controls.enablePan = false;
-    controls.minDistance = 3.2;
-    controls.maxDistance = 7.5;
-    controls.maxPolarAngle = Math.PI * 0.475;
-    controls.minPolarAngle = 0.25;
-    controls.target.set(0, 0.62, 0);
-
-    // Studio Lighting (Paint Booth feel)
-    const hemi = new THREE.HemisphereLight(0xeef5ff, 0x1e2430, 1.35);
-    scene.add(hemi);
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    keyLight.position.set(5, 8, 5);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.near = 1;
-    keyLight.shadow.camera.far = 22;
-    scene.add(keyLight);
-
-    const fillLight = new THREE.DirectionalLight(0x93c5fd, 1.1);
-    fillLight.position.set(-6, 4, -4);
-    scene.add(fillLight);
-
-    const rimLight = new THREE.DirectionalLight(0xfb923c, 0.9);
-    rimLight.position.set(0, 3, -7);
-    scene.add(rimLight);
-
-    // Paint Booth Floor & Turntable Ring
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(6, 48),
-      new THREE.MeshStandardMaterial({ color: 0x171c24, roughness: 0.45, metalness: 0.2 })
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.receiveShadow = true;
-    scene.add(floor);
-
-    const ring = new THREE.Mesh(
-      new THREE.RingGeometry(2.65, 2.74, 64),
-      new THREE.MeshBasicMaterial({ color: 0xea580c, transparent: true, opacity: 0.45, side: THREE.DoubleSide })
-    );
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.y = 0.005;
-    scene.add(ring);
-
-    // Materials
-    function makeBodyMat(isSelected = false) {
-      return new THREE.MeshPhysicalMaterial({
-        color: isSelected ? 0xea580c : 0xcbd5e1,
-        metalness: isSelected ? 0.35 : 0.62,
-        roughness: isSelected ? 0.22 : 0.24,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.12,
-        emissive: isSelected ? 0x5c1902 : 0x000000,
-        emissiveIntensity: isSelected ? 0.38 : 0
-      });
+    function fmtPrice(base) {
+      return Math.round((base * mult) / 500) * 500;
     }
 
-    const darkTrimMat = new THREE.MeshStandardMaterial({ color: 0x11141a, roughness: 0.6, metalness: 0.2 });
-    const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0b1220, metalness: 0.2, roughness: 0.08, clearcoat: 1, opacity: 0.92, transparent: true
-    });
-    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.95, roughness: 0.15 });
-    const headlightMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xdbeafe, emissiveIntensity: 2.2 });
-    const taillightMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 2.4 });
-
-    // --- Car Assembly (Modern Fastback Sedan, X = length front(+2.2) to rear(-2.2), Z = width) ---
-    const carGroup = new THREE.Group();
-    scene.add(carGroup);
-
-    const clickableMeshes = [];
-    const partRegistry = new Map();
-
-    function addPart(id, name, price, geo, pos, rot = [0,0,0]) {
-      const mat = makeBodyMat(selectedIds.has(id));
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(...pos);
-      mesh.rotation.set(...rot);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      mesh.userData = { id, name, price };
-      carGroup.add(mesh);
-      clickableMeshes.push(mesh);
-      partRegistry.set(id, { id, name, price, mesh });
-      return mesh;
-    }
-
-    // Core dark chassis underbody
-    const chassis = new THREE.Mesh(new THREE.BoxGeometry(4.05, 0.26, 1.56), darkTrimMat);
-    chassis.position.set(0, 0.38, 0);
-    chassis.castShadow = true;
-    carGroup.add(chassis);
-
-    // Cabin interior core
-    const cabinCore = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.56, 1.42), darkTrimMat);
-    cabinCore.position.set(-0.12, 1.02, 0);
-    carGroup.add(cabinCore);
-
-    // 1. Front Bumper (+X)
-    addPart('bumper-f', 'Передний бампер', 11000, new THREE.BoxGeometry(0.46, 0.44, 1.78), [2.04, 0.50, 0]);
-    // Grille & Headlights
-    const grille = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.20, 0.92), darkTrimMat);
-    grille.position.set(2.26, 0.47, 0);
-    carGroup.add(grille);
-    [-0.64, 0.64].forEach(z => {
-      const hl = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.11, 0.36), headlightMat);
-      hl.position.set(2.24, 0.66, z);
-      carGroup.add(hl);
-    });
-
-    // 2. Hood (sloped slightly)
-    addPart('hood', 'Капот', 16000, new THREE.BoxGeometry(1.26, 0.11, 1.44), [1.38, 0.85, 0], [0, 0, -0.09]);
-
-    // 3. Front Fenders (Left = +Z, Right = -Z)
-    addPart('fender-fl', 'Левое переднее крыло', 12500, new THREE.BoxGeometry(1.06, 0.48, 0.18), [1.32, 0.64, 0.82]);
-    addPart('fender-fr', 'Правое переднее крыло', 12500, new THREE.BoxGeometry(1.06, 0.48, 0.18), [1.32, 0.64, -0.82]);
-
-    // 4. Front Doors (Left / Right)
-    addPart('door-fl', 'Левая передняя дверь', 13500, new THREE.BoxGeometry(0.96, 0.54, 0.14), [0.28, 0.64, 0.84]);
-    addPart('door-fr', 'Правая передняя дверь', 13500, new THREE.BoxGeometry(0.96, 0.54, 0.14), [0.28, 0.64, -0.84]);
-
-    // 5. Rear Doors (Left / Right)
-    addPart('door-rl', 'Левая задняя дверь', 13500, new THREE.BoxGeometry(0.90, 0.54, 0.14), [-0.68, 0.64, 0.84]);
-    addPart('door-rr', 'Правая задняя дверь', 13500, new THREE.BoxGeometry(0.90, 0.54, 0.14), [-0.68, 0.64, -0.84]);
-
-    // Door handles & mirrors
-    [-0.92, 0.92].forEach(z => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.11, 0.16), darkTrimMat);
-      m.position.set(0.68, 0.98, z);
-      carGroup.add(m);
-      [0.12, -0.80].forEach(x => {
-        const h = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.035, 0.04), chromeMat);
-        h.position.set(x, 0.78, z > 0 ? 0.92 : -0.92);
-        carGroup.add(h);
+    function renderUI(lastId) {
+      document.querySelectorAll('.p-btn').forEach(btn => {
+        const id = btn.dataset.id;
+        btn.classList.toggle('active', selectedIds.has(id));
+        btn.querySelector('small').textContent = 'от ' + fmtPrice(PARTS[id].price).toLocaleString('ru-RU') + ' ₽';
       });
-    });
 
-    // 6. Rear Fenders / Quarters
-    addPart('fender-rl', 'Левое заднее крыло', 14000, new THREE.BoxGeometry(0.94, 0.52, 0.18), [-1.58, 0.66, 0.82]);
-    addPart('fender-rr', 'Правое заднее крыло', 14000, new THREE.BoxGeometry(0.94, 0.52, 0.18), [-1.58, 0.66, -0.82]);
-
-    // 7. Roof
-    addPart('roof', 'Крыша', 17000, new THREE.BoxGeometry(1.56, 0.09, 1.38), [-0.14, 1.35, 0]);
-
-    // 8. Trunk lid
-    addPart('trunk', 'Крышка багажника', 13000, new THREE.BoxGeometry(0.74, 0.12, 1.44), [-1.72, 0.92, 0], [0, 0, 0.14]);
-
-    // 9. Rear Bumper (-X)
-    addPart('bumper-r', 'Задний бампер', 11000, new THREE.BoxGeometry(0.42, 0.44, 1.78), [-2.12, 0.51, 0]);
-    // Taillight bar
-    const tailBar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.09, 1.56), taillightMat);
-    tailBar.position.set(-2.35, 0.76, 0);
-    carGroup.add(tailBar);
-
-    // Glass (Windshield, Rear Glass, Side Windows)
-    const windshield = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.05, 1.36), glassMat);
-    windshield.position.set(0.84, 1.13, 0);
-    windshield.rotation.z = -0.62;
-    carGroup.add(windshield);
-
-    const rearGlass = new THREE.Mesh(new THREE.BoxGeometry(0.80, 0.05, 1.36), glassMat);
-    rearGlass.position.set(-1.14, 1.15, 0);
-    rearGlass.rotation.z = 0.56;
-    carGroup.add(rearGlass);
-
-    [-0.75, 0.75].forEach(z => {
-      const sw = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.36, 0.04), glassMat);
-      sw.position.set(-0.14, 1.11, z);
-      sw.rotation.x = z > 0 ? -0.22 : 0.22;
-      carGroup.add(sw);
-    });
-
-    // Wheels (4 detailed tires + alloy rims)
-    const wheelPositions = [
-      [1.32, 0.36, 0.84],
-      [1.32, 0.36, -0.84],
-      [-1.40, 0.36, 0.84],
-      [-1.40, 0.36, -0.84]
-    ];
-    const tireMat = new THREE.MeshStandardMaterial({ color: 0x0e1014, roughness: 0.85 });
-    wheelPositions.forEach(([x, y, z]) => {
-      const wGroup = new THREE.Group();
-      wGroup.position.set(x, y, z);
-
-      const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.24, 28), tireMat);
-      tire.rotation.x = Math.PI / 2;
-      tire.castShadow = true;
-      wGroup.add(tire);
-
-      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.255, 16), chromeMat);
-      rim.rotation.x = Math.PI / 2;
-      wGroup.add(rim);
-
-      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.27, 12), darkTrimMat);
-      hub.rotation.x = Math.PI / 2;
-      wGroup.add(hub);
-
-      carGroup.add(wGroup);
-    });
-
-    // --- Camera Presets (Smooth Fly-To) ---
-    const cameraViews = {
-      iso:   new THREE.Vector3(3.4, 1.75, 3.8),
-      left:  new THREE.Vector3(0.0, 1.25, 5.1),
-      front: new THREE.Vector3(5.2, 1.25, 0.01),
-      right: new THREE.Vector3(0.0, 1.25, -5.1),
-      rear:  new THREE.Vector3(-5.2, 1.25, 0.01)
-    };
-    let targetCamPos = null;
-
-    document.querySelectorAll('.view-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        targetCamPos = cameraViews[btn.dataset.view].clone();
-      });
-    });
-
-    // Start in 3/4 side view
-    camera.position.copy(cameraViews.iso);
-
-    // --- Raycasting (distinguish tap from orbit drag) ---
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-    let downPos = { x: 0, y: 0 };
-
-    canvas.addEventListener('pointerdown', (e) => {
-      downPos = { x: e.clientX, y: e.clientY };
-      targetCamPos = null; // user took manual control
-    });
-
-    canvas.addEventListener('pointerup', (e) => {
-      const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
-      if (dist > 8) return; // was a drag/orbit, not a tap
-
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(clickableMeshes, false);
-      if (hits.length > 0) {
-        const hitMesh = hits[0].object;
-        const { id } = hitMesh.userData;
-        if (selectedIds.has(id)) selectedIds.delete(id);
-        else selectedIds.add(id);
-        syncMaterials();
-        renderSummary(id);
-      }
-    });
-
-    function syncMaterials() {
-      partRegistry.forEach(({ id, mesh }) => {
-        const active = selectedIds.has(id);
-        mesh.material.color.setHex(active ? 0xea580c : 0xcbd5e1);
-        mesh.material.metalness = active ? 0.35 : 0.62;
-        mesh.material.emissive.setHex(active ? 0x5c1902 : 0x000000);
-        mesh.material.emissiveIntensity = active ? 0.42 : 0;
-      });
-    }
-
-    function renderSummary(lastId) {
-      if (lastId && partRegistry.has(lastId)) {
-        const item = partRegistry.get(lastId);
-        const val = Math.round((item.price * mult) / 500) * 500;
-        const action = selectedIds.has(lastId) ? 'Выбрано:' : 'Снято:';
-        hudPill.innerHTML = `<span>${action} ${item.name}</span><b>от ${val.toLocaleString('ru-RU')} ₽</b>`;
+      if (lastId && PARTS[lastId]) {
+        const p = PARTS[lastId];
+        const status = selectedIds.has(lastId) ? 'Выбрано:' : 'Снято:';
+        hudPill.innerHTML = `<span>${status} ${p.name}</span> <b>от ${fmtPrice(p.price).toLocaleString('ru-RU')} ₽</b>`;
       } else if (selectedIds.size === 0) {
-        hudPill.innerHTML = `<span>Нажмите на любую деталь машины</span>`;
+        hudPill.innerHTML = '<span>Коснитесь машины или выберите детали ниже</span>';
       } else {
-        const first = partRegistry.get([...selectedIds][0]);
-        const val = Math.round((first.price * mult) / 500) * 500;
-        hudPill.innerHTML = `<span>Выбрано: ${first.name}</span><b>от ${val.toLocaleString('ru-RU')} ₽</b>`;
+        const firstId = [...selectedIds][0];
+        hudPill.innerHTML = `<span>Выбрано: ${PARTS[firstId].name}</span> <b>от ${fmtPrice(PARTS[firstId].price).toLocaleString('ru-RU')} ₽</b>`;
       }
 
       if (selectedIds.size === 0) {
-        chipsBox.innerHTML = '<span class="chip-empty">Нажмите на деталь на 3D-машине выше</span>';
         estSum.textContent = '0 ₽';
         estDays.textContent = 'Выберите деталь';
         return;
       }
 
-      let baseTotal = 0;
-      chipsBox.innerHTML = [...selectedIds].map(id => {
-        const p = partRegistry.get(id);
-        baseTotal += p.price;
-        const val = Math.round((p.price * mult) / 500) * 500;
-        return `<span class="chip" data-remove="${id}">${p.name} <b>${val.toLocaleString('ru-RU')} ₽</b> ×</span>`;
-      }).join('');
-
-      chipsBox.querySelectorAll('.chip').forEach(ch => {
-        ch.addEventListener('click', () => {
-          const rid = ch.dataset.remove;
-          selectedIds.delete(rid);
-          syncMaterials();
-          renderSummary(rid);
-        });
-      });
-
-      const total = Math.round((baseTotal * mult) / 500) * 500;
+      const base = [...selectedIds].reduce((acc, id) => acc + PARTS[id].price, 0);
+      const total = fmtPrice(base);
       estSum.textContent = 'от ' + total.toLocaleString('ru-RU') + ' ₽';
       estDays.textContent = selectedIds.size === 1 && mult === 1 ? '1–2 дня' : (selectedIds.size <= 2 ? '2–3 дня' : '3–5 дней');
     }
+
+    // Calibrated camera presets relative to author's default front-left 3/4 view (Z-up)
+    function goToView(viewKey) {
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewKey));
+      if (!sfApi) return;
+      const deg = Math.PI / 180;
+      const angles = {
+        iso:   baseTheta,
+        front: baseTheta - 42 * deg,
+        left:  baseTheta + 48 * deg,
+        rear:  baseTheta + 138 * deg,
+        right: baseTheta - 132 * deg
+      };
+      const distMult = { iso: 1.08, front: 1.06, left: 1.16, rear: 1.06, right: 1.16 };
+      const theta = angles[viewKey] ?? baseTheta;
+      const r = modelRadius * (distMult[viewKey] || 1.08);
+      const [cx, cy, cz] = modelCenter;
+      const zOff = viewKey === 'iso' ? baseElevZ : baseElevZ * 0.72;
+      const eye = [cx + Math.cos(theta) * r, cy + Math.sin(theta) * r, cz + zOff];
+      sfApi.setCameraLookAt(eye, [cx, cy, cz], 0.85);
+    }
+
+    // Classify 3D click on Hyundai Solaris using calibrated forward/left/up basis
+    function classifyClick(pos3d, nodeName) {
+      const n = (nodeName || '').toLowerCase();
+      if (n.includes('hood') || n.includes('bonnet') || n.includes('kapot')) return 'hood';
+      if (n.includes('roof') || n.includes('krysha')) return 'roof';
+      if (n.includes('trunk') || n.includes('boot') || n.includes('bagazh')) return 'trunk';
+      if (n.includes('door') || n.includes('dver')) return 'door';
+      if (n.includes('bumper') && (n.includes('rear') || n.includes('back'))) return 'bumper-r';
+      if (n.includes('bumper')) return 'bumper-f';
+      if (n.includes('fender') && (n.includes('rear') || n.includes('back'))) return 'fender-r';
+      if (n.includes('fender')) return 'fender-f';
+
+      if (!pos3d) return 'door';
+      const deg = Math.PI / 180;
+      const thFront = baseTheta - 42 * deg;
+      const thLeft = baseTheta + 48 * deg;
+      const scale = Math.max(0.5, modelRadius * 0.42);
+      const vx = (pos3d[0] - modelCenter[0]) / scale;
+      const vy = (pos3d[1] - modelCenter[1]) / scale;
+      const vz = (pos3d[2] - modelCenter[2]) / scale;
+
+      const f = vx * Math.cos(thFront) + vy * Math.sin(thFront); // +front, -rear
+      const l = vx * Math.cos(thLeft) + vy * Math.sin(thLeft);   // +left, -right
+
+      if (vz > 0.25) return 'roof';
+      if (vz < -0.18 && Math.abs(f) < 0.45) return 'sill';
+      if (f > 0.56) return 'bumper-f';
+      if (f > 0.18 && Math.abs(l) < 0.34) return 'hood';
+      if (f > 0.18) return 'fender-f';
+      if (f < -0.56) return 'bumper-r';
+      if (f < -0.22 && Math.abs(l) < 0.34) return 'trunk';
+      if (f < -0.22) return 'fender-r';
+      return 'door';
+    }
+
+    // Init Sketchfab Viewer API
+    const iframe = document.getElementById('sfFrame');
+    if (window.Sketchfab) {
+      const client = new Sketchfab('1.12.1', iframe);
+      client.init(MODEL_UID, {
+        autostart: 1,
+        preload: 1,
+        ui_infos: 0,
+        ui_controls: 0,
+        ui_stop: 0,
+        ui_inspector: 0,
+        ui_ar: 0,
+        ui_help: 0,
+        ui_settings: 0,
+        ui_vr: 0,
+        ui_fullscreen: 0,
+        ui_annotations: 0,
+        ui_hint: 0,
+        ui_theme: 'dark',
+        scrollwheel: 0,
+        success: function(api) {
+          sfApi = api;
+          api.start();
+          api.addEventListener('viewerready', function() {
+            loader.classList.add('hidden');
+            api.getCameraLookAt(function(err, cam) {
+              if (!err && cam) {
+                modelCenter = cam.target;
+                const dx = cam.position[0] - cam.target[0];
+                const dy = cam.position[1] - cam.target[1];
+                const dz = cam.position[2] - cam.target[2];
+                modelRadius = Math.max(1, Math.hypot(dx, dy));
+                baseTheta = Math.atan2(dy, dx);
+                baseElevZ = dz;
+                goToView('iso');
+              }
+            });
+
+            api.addEventListener('click', function(info) {
+              if (!info || !info.position3D) return;
+              const nodeName = info.material ? info.material.name : '';
+              const partId = classifyClick(info.position3D, nodeName);
+              if (selectedIds.has(partId)) selectedIds.delete(partId);
+              else selectedIds.add(partId);
+              renderUI(partId);
+            });
+          });
+        },
+        error: function() {
+          loader.innerHTML = '<span>Не удалось загрузить 3D-плеер. Выберите детали ниже.</span>';
+        }
+      });
+    }
+
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToView(btn.dataset.view));
+    });
+
+    document.querySelectorAll('.p-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        if (selectedIds.has(id)) selectedIds.delete(id);
+        else {
+          selectedIds.add(id);
+          goToView(PARTS[id].view);
+        }
+        renderUI(id);
+      });
+    });
 
     document.querySelectorAll('.dmg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -824,46 +708,24 @@
         btn.classList.add('active');
         mult = Number(btn.dataset.mult);
         dmgLabel = btn.dataset.label;
-        renderSummary();
+        renderUI();
       });
     });
 
     document.getElementById('resetCar').addEventListener('click', () => {
       selectedIds.clear();
-      syncMaterials();
-      renderSummary();
+      renderUI();
+      goToView('iso');
     });
 
     document.getElementById('sendTgBtn').addEventListener('click', () => {
-      const names = [...selectedIds].map(id => partRegistry.get(id).name);
+      const names = [...selectedIds].map(id => PARTS[id].name);
       const car = document.getElementById('carModel').value.trim() || 'уточню в чате';
-      const msg = `Здравствуйте! Рассчитал ремонт на 3D-схеме Атц77:\nАвто: ${car}\nДетали: ${names.join(', ') || 'покажу на фото'}\nПовреждение: ${dmgLabel}\nОриентир: ${estSum.textContent}\nСейчас пришлю фото.`;
+      const msg = `Здравствуйте! Рассчитал ремонт в Атц77:\nАвто: ${car}\nДетали: ${names.join(', ') || 'покажу на фото'}\nПовреждение: ${dmgLabel}\nОриентир: ${estSum.textContent}\nСейчас пришлю фото.`;
       window.open('https://t.me/atc_77?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     });
 
-    // Resize handling
-    function onResize() {
-      const w = stage.clientWidth;
-      const h = stage.clientHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h, false);
-    }
-    window.addEventListener('resize', onResize);
-
-    // Animation loop
-    function animate() {
-      requestAnimationFrame(animate);
-      if (targetCamPos) {
-        camera.position.lerp(targetCamPos, 0.1);
-        if (camera.position.distanceTo(targetCamPos) < 0.04) targetCamPos = null;
-      }
-      controls.update();
-      renderer.render(scene, camera);
-    }
-
-    renderSummary('fender-fl');
-    animate();
+    renderUI('bumper-f');
   </script>
 </body>
 </html>
